@@ -1,0 +1,26 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../config/site';
+---
+
+<Base title="Trabalhe conosco" description="Seja consultor de crédito na Recontery. Envie seu currículo.">
+  <section class="py-16 md:py-24">
+    <div class="container-site max-w-3xl">
+      <h1 class="text-4xl font-extrabold sm:text-5xl">Venha crescer com a Recontery</h1>
+      <p class="mt-5 text-lg">
+        Procuramos consultores de crédito que gostam de gente e de resultado. Se você explica bem, tem paciência para ouvir e
+        quer trabalhar com transparência, queremos conhecer você.
+      </p>
+      <h2 class="mt-12 text-2xl font-extrabold">O que valorizamos</h2>
+      <ul class="mt-4 list-disc space-y-2 pl-6">
+        <li>Experiência com atendimento ou vendas, de preferência no mercado de crédito</li>
+        <li>Comunicação clara, por telefone e por escrito</li>
+        <li>Certificação para correspondente bancário, ou disposição para obtê-la</li>
+      </ul>
+      <p class="mt-10 text-lg">
+        Envie seu currículo para <a href={`mailto:${site.hrEmail}?subject=Currículo`} class="font-bold text-verde underline">{site.hrEmail}</a>
+        com o assunto “Currículo”.
+      </p>
+    </div>
+  </section>
+</Base>

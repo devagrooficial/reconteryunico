@@ -1,0 +1,95 @@
+---
+// O formulário não tem backend: monta uma mensagem pronta e abre o WhatsApp da Recontery.
+// Para integrar com CRM/e-mail no futuro, troque o handler do submit.
+import { profiles, amounts } from '../data/services';
+import { site } from '../config/site';
+
+interface Props {
+  id?: string;
+  title?: string;
+  defaultProfile?: string;
+  dark?: boolean;
+}
+const { id = 'simulacao', title = 'Faça sua simulação gratuita', defaultProfile = '', dark = false } = Astro.props;
+---
+
+<form
+  class:list={['simulation-form rounded-2xl p-6 sm:p-8', dark ? 'bg-white shadow-xl' : 'border border-linha bg-white']}
+  data-whatsapp={site.whatsapp}
+  id={id}
+  novalidate
+>
+  <h2 class="text-2xl font-bold">{title}</h2>
+  <p class="mt-1 text-cinza">Leva menos de 2 minutos. Um consultor responde pelo WhatsApp.</p>
+
+  <div class="mt-5 grid gap-4">
+    <label class="block font-bold">
+      Seu nome
+      <input class="campo font-normal" name="nome" type="text" autocomplete="name" required />
+    </label>
+    <label class="block font-bold">
+      WhatsApp com DDD
+      <input class="campo font-normal" name="whats" type="tel" inputmode="tel" autocomplete="tel" placeholder="(65) 99999-9999" required />
+    </label>
+    <label class="block font-bold">
+      Você é
+      <select class="campo font-normal" name="perfil" required>
+        <option value="" disabled selected={!defaultProfile}>Escolha uma opção</option>
+        {profiles.map((p) => <option value={p} selected={p === defaultProfile}>{p}</option>)}
+      </select>
+    </label>
+    <label class="block font-bold">
+      Valor que precisa
+      <select class="campo font-normal" name="valor">
+        {amounts.map((a) => <option value={a}>{a}</option>)}
+      </select>
+    </label>
+    <label class="flex items-start gap-3 text-sm text-cinza">
+      <input type="checkbox" name="lgpd" required class="mt-1 size-5 shrink-0 accent-verde" />
+      <span>Autorizo o uso dos meus dados para esta simulação, conforme a <a href="/privacidade" class="underline">Política de Privacidade</a>.</span>
+    </label>
+  </div>
+
+  <p class="form-erro mt-4 hidden rounded-lg bg-red-50 px-4 py-3 text-sm font-bold text-red-800" role="alert"></p>
+
+  <button type="submit" class="btn-acao mt-5 w-full text-lg">Quero minha simulação</button>
+  <p class="mt-3 text-center text-sm text-cinza">Simular não tem custo e não gera compromisso.</p>
+</form>
+
+<script>
+  document.querySelectorAll<HTMLFormElement>('form.simulation-form').forEach((form) => {
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const data = new FormData(form);
+      const nome = String(data.get('nome') || '').trim();
+      const whats = String(data.get('whats') || '').replace(/\D/g, '');
+      const perfil = String(data.get('perfil') || '');
+      const valor = String(data.get('valor') || '');
+      const erro = form.querySelector<HTMLElement>('.form-erro')!;
+
+      const problemas: string[] = [];
+      if (nome.length < 2) problemas.push('informe seu nome');
+      if (whats.length < 10) problemas.push('informe o WhatsApp com DDD');
+      if (!perfil) problemas.push('escolha o seu perfil');
+      if (!data.get('lgpd')) problemas.push('marque a autorização de uso dos dados');
+
+      if (problemas.length) {
+        erro.textContent = `Para continuar, ${problemas.join(', ')}.`;
+        erro.classList.remove('hidden');
+        return;
+      }
+      erro.classList.add('hidden');
+
+      const msg = [
+        'Olá! Quero uma simulação de crédito.',
+        `Nome: ${nome}`,
+        `WhatsApp: ${whats}`,
+        `Perfil: ${perfil}`,
+        `Valor: ${valor}`,
+      ].join('\n');
+
+      window.open(`https://wa.me/${form.dataset.whatsapp}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
+      window.location.href = '/obrigado';
+    });
+  });
+</script>

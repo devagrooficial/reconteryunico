@@ -1,0 +1,62 @@
+---
+// Elemento-assinatura do site: um "comprovante" que mostra o que o cliente
+// recebe por escrito antes de assinar. Não exibe taxas inventadas.
+const rows = [
+  { label: 'Valor que cai na sua conta', hint: 'líquido, já descontado tudo' },
+  { label: 'Valor de cada parcela', hint: 'fixo até o fim' },
+  { label: 'Quantidade de parcelas', hint: 'conforme seu convênio' },
+  { label: 'Taxa de juros ao mês', hint: 'dentro do teto legal' },
+  { label: 'Custo Efetivo Total (CET)', hint: 'juros + tarifas + IOF' },
+  { label: 'Banco que vai pagar', hint: 'instituição autorizada' },
+];
+---
+
+<figure class="proposal relative mx-auto w-full max-w-md" aria-label="O que você vê antes de assinar">
+  <div class="relative rounded-t-2xl bg-white px-6 pt-6 pb-8 text-tinta shadow-2xl sm:px-8">
+    <div class="flex items-baseline justify-between border-b-2 border-dashed border-linha pb-4">
+      <p class="font-display text-lg font-bold text-petroleo">Sua proposta Recontery</p>
+      <p class="text-sm text-cinza">antes de assinar</p>
+    </div>
+    <ul class="divide-y divide-linha">
+      {rows.map((r, i) => (
+        <li class="proposal-row flex items-center justify-between gap-4 py-3" style={`--i:${i}`}>
+          <div>
+            <p class="font-bold leading-snug">{r.label}</p>
+            <p class="text-sm text-cinza">{r.hint}</p>
+          </div>
+          <span class="check flex size-8 shrink-0 items-center justify-center rounded-full bg-verde-50 text-verde" aria-label="informado">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
+          </span>
+        </li>
+      ))}
+    </ul>
+    <p class="mt-4 rounded-lg bg-nevoa px-4 py-3 text-sm text-cinza">
+      Tudo por escrito, no WhatsApp ou no e-mail. Você decide com calma e só assina se fizer sentido.
+    </p>
+  </div>
+  <!-- borda serrilhada de comprovante -->
+  <svg class="block w-full" viewBox="0 0 400 14" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 0H400V4L390 14L380 4L370 14L360 4L350 14L340 4L330 14L320 4L310 14L300 4L290 14L280 4L270 14L260 4L250 14L240 4L230 14L220 4L210 14L200 4L190 14L180 4L170 14L160 4L150 14L140 4L130 14L120 4L110 14L100 4L90 14L80 4L70 14L60 4L50 14L40 4L30 14L20 4L10 14L0 4Z" fill="#ffffff" />
+  </svg>
+</figure>
+
+<style>
+  /* Único momento de animação do site: os itens são "conferidos" um a um ao carregar. */
+  .check {
+    animation: conferir 0.45s ease-out both;
+    animation-delay: calc(0.5s + var(--i) * 0.18s);
+  }
+  @keyframes conferir {
+    from {
+      transform: scale(0.4);
+      opacity: 0;
+    }
+    to {
+      transform: scale(1);
+      opacity: 1;
+    }
+  }
+  .proposal-row {
+    --i: 0;
+  }
+</style>

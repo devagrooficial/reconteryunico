@@ -1,0 +1,88 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-petroleo: #0f3d4c;
+  --color-petroleo-900: #0a2c37;
+  --color-verde: #14866d;
+  --color-verde-50: #e8f4f0;
+  --color-ambar: #f2a541;
+  --color-ambar-600: #d98a1f;
+  --color-nevoa: #f6f8f7;
+  --color-tinta: #1b2a2f;
+  --color-cinza: #56666b;
+  --color-linha: #d8e0de;
+
+  --font-display: 'Bricolage Grotesque', system-ui, sans-serif;
+  --font-sans: 'Atkinson Hyperlegible', system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+  }
+  body {
+    @apply bg-white font-sans text-tinta antialiased;
+    font-size: 1.0625rem; /* 17px: leitura confortável para público 60+ */
+    line-height: 1.6;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-display text-petroleo;
+    letter-spacing: -0.015em;
+    line-height: 1.12;
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-ambar);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation: none !important;
+      transition: none !important;
+    }
+  }
+}
+
+@utility container-site {
+  @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
+}
+@utility btn {
+  @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 font-bold transition-colors;
+}
+@utility btn-acao {
+  @apply btn bg-ambar text-petroleo-900 hover:bg-ambar-600;
+}
+@utility btn-whats {
+  @apply btn bg-verde text-white hover:bg-[#0f6d58];
+}
+@utility btn-contorno {
+  @apply btn border-2 border-petroleo text-petroleo hover:bg-petroleo hover:text-white;
+}
+@utility campo {
+  @apply mt-1 block min-h-12 w-full rounded-lg border border-linha bg-white px-4 text-base text-tinta focus:border-verde focus:outline-none focus:ring-2 focus:ring-verde/30;
+}
+
+@layer components {
+  .prose-legal h2 {
+    @apply mt-10 mb-3 text-2xl;
+  }
+  .prose-legal p,
+  .prose-legal li {
+    @apply mb-3 text-tinta;
+  }
+  .prose-legal ul {
+    @apply list-disc pl-6;
+  }
+}

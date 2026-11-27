@@ -1,0 +1,35 @@
+---
+// Banner LGPD. O site não usa cookies de rastreamento por padrão;
+// se instalar Analytics/Pixel, carregue-os só quando consent === 'aceito'.
+---
+
+<div id="cookie-banner" class="fixed inset-x-0 bottom-0 z-50 hidden border-t border-linha bg-white p-4 shadow-[0_-8px_24px_rgba(15,61,76,0.12)] sm:p-5" role="region" aria-label="Aviso de cookies">
+  <div class="container-site flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+    <p class="max-w-3xl text-sm">
+      Usamos cookies essenciais para o site funcionar e, com sua permissão, cookies de medição para melhorar o atendimento.
+      Saiba mais na <a href="/privacidade" class="underline">Política de Privacidade</a>.
+    </p>
+    <div class="flex shrink-0 gap-3">
+      <button data-consent="recusado" class="btn-contorno min-h-11 px-5 text-sm">Só os essenciais</button>
+      <button data-consent="aceito" class="btn-acao min-h-11 px-5 text-sm">Aceitar todos</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  const KEY = 'recontery-consent';
+  const banner = document.getElementById('cookie-banner');
+  let saved: string | null = null;
+  try {
+    saved = localStorage.getItem(KEY);
+  } catch {}
+  if (!saved) banner?.classList.remove('hidden');
+  banner?.querySelectorAll<HTMLButtonElement>('[data-consent]').forEach((b) =>
+    b.addEventListener('click', () => {
+      try {
+        localStorage.setItem(KEY, b.dataset.consent!);
+      } catch {}
+      banner.classList.add('hidden');
+    }),
+  );
+</script>

@@ -1,0 +1,45 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../config/site';
+---
+
+<Base title="Política de Privacidade" description="Como a Recontery coleta, usa e protege seus dados pessoais, conforme a LGPD.">
+  <section class="py-16 md:py-20">
+    <article class="container-site prose-legal max-w-3xl">
+      <h1 class="text-4xl font-extrabold">Política de Privacidade</h1>
+      <p class="mt-4 text-cinza">Modelo inicial. Revise com a assessoria jurídica da Recontery antes da publicação definitiva.</p>
+
+      <h2>1. Quem somos</h2>
+      <p>{site.legalName}, CNPJ {site.cnpj}, é a controladora dos dados pessoais tratados neste site.</p>
+
+      <h2>2. Quais dados coletamos</h2>
+      <ul>
+        <li>Dados que você informa: nome, WhatsApp, perfil (servidor, aposentado etc.) e valor desejado.</li>
+        <li>Documentos enviados por você durante a simulação ou contratação.</li>
+        <li>Dados de navegação, somente com seu consentimento no aviso de cookies.</li>
+      </ul>
+
+      <h2>3. Para que usamos</h2>
+      <ul>
+        <li>Fazer a simulação e apresentar propostas de crédito.</li>
+        <li>Encaminhar sua proposta às instituições financeiras parceiras, quando você decidir contratar.</li>
+        <li>Cumprir obrigações legais e regulatórias.</li>
+      </ul>
+
+      <h2>4. Com quem compartilhamos</h2>
+      <p>Somente com as instituições financeiras necessárias para analisar e formalizar sua proposta, e com prestadores de serviço que nos ajudam a operar, sob contrato de confidencialidade. Não vendemos dados.</p>
+
+      <h2>5. Por quanto tempo guardamos</h2>
+      <p>Pelo tempo necessário para a finalidade da coleta e para cumprir prazos legais.</p>
+
+      <h2>6. Seus direitos</h2>
+      <p>Você pode pedir acesso, correção, anonimização, portabilidade ou exclusão dos seus dados, e revogar consentimentos, a qualquer momento.</p>
+
+      <h2>7. Encarregado de dados (DPO)</h2>
+      <p>{site.dpo.name}, e-mail <a href={`mailto:${site.dpo.email}`} class="underline">{site.dpo.email}</a>.</p>
+
+      <h2>8. Segurança</h2>
+      <p>Adotamos medidas técnicas e administrativas para proteger seus dados. Nunca pedimos senhas de banco, do gov.br ou do Meu INSS.</p>
+    </article>
+  </section>
+</Base>

@@ -1,0 +1,224 @@
+---
+import Base from '../layouts/Base.astro';
+import ProposalCard from '../components/ProposalCard.astro';
+import SimulationForm from '../components/SimulationForm.astro';
+import Faq from '../components/Faq.astro';
+import { site, whatsappLink } from '../config/site';
+import { services, generalFaq } from '../data/services';
+
+// A faixa só aparece com pelo menos 2 números reais preenchidos em site.ts
+const filled = site.stats.filter((s) => s.value);
+const stats = filled.length >= 2 ? filled : [];
+
+const steps = [
+  { title: 'Conte o que você precisa', text: 'Preencha o formulário ou chame no WhatsApp. Pedimos só o essencial.' },
+  { title: 'Receba as propostas', text: 'Um consultor compara os bancos e explica parcela, prazo, taxa e Custo Efetivo Total.' },
+  { title: 'Decida com calma', text: 'Se gostar, você assina pelo celular e o valor cai na sua conta após a aprovação do banco.' },
+];
+
+const reasons = [
+  { title: 'Transparência total', text: 'Você conhece todos os custos antes de assinar. Nada aparece depois.' },
+  { title: 'Gente de verdade', text: 'Atendimento humano, no seu ritmo. Se preferir, marcamos um horário.' },
+  { title: 'Dados protegidos', text: 'Seguimos a LGPD e nunca pedimos senhas de banco ou do Meu INSS.' },
+  { title: 'Sem sair de casa', text: 'Simulação, envio de documentos e assinatura são feitos pelo celular.' },
+];
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: generalFaq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+};
+---
+
+<Base schema={[faqSchema]}>
+  <!-- HERO -->
+  <section class="relative overflow-hidden bg-petroleo text-white">
+    <div class="container-site grid items-center gap-12 py-14 md:py-20 lg:grid-cols-[1.1fr_0.9fr]">
+      <div>
+        <h1 class="text-4xl font-extrabold text-white sm:text-5xl lg:text-[3.6rem]">
+          Crédito consignado com clareza, do primeiro contato à última parcela.
+        </h1>
+        <p class="mt-6 max-w-xl text-lg text-white/85 sm:text-xl">
+          Comparamos as condições de vários bancos e mostramos parcela, prazo e valor líquido antes de você decidir.
+          Simular não custa nada e não gera compromisso.
+        </p>
+        <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+          <a href="#simulacao" class="btn-acao text-lg">Fazer minha simulação</a>
+          <a href={whatsappLink()} target="_blank" rel="noopener" class="btn border-2 border-white/60 text-lg text-white hover:bg-white hover:text-petroleo">
+            Falar no WhatsApp
+          </a>
+        </div>
+        <p class="mt-6 text-white/70">Para servidores públicos, aposentados e pensionistas do INSS, BPC/LOAS e quem tem saldo no FGTS.</p>
+      </div>
+      <ProposalCard />
+    </div>
+  </section>
+
+  <!-- FAIXA DE CONFIANÇA -->
+  {(stats.length > 0 || site.banks.length > 0) && (
+    <section class="border-b border-linha bg-nevoa">
+      <div class="container-site py-8">
+        {stats.length > 0 && (
+          <dl class="grid grid-cols-2 gap-6 md:grid-cols-4">
+            {stats.map((s) => (
+              <div>
+                <dt class="sr-only">{s.label}</dt>
+                <dd class="font-display text-3xl font-extrabold text-petroleo">{s.value}</dd>
+                <dd class="text-cinza">{s.label}</dd>
+              </div>
+            ))}
+          </dl>
+        )}
+        {site.banks.length > 0 && (
+          <p class="mt-6 text-cinza">Bancos parceiros: <span class="font-bold text-tinta">{site.banks.join(', ')}</span></p>
+        )}
+      </div>
+    </section>
+  )}
+
+  <!-- SERVIÇOS -->
+  <section id="servicos" class="py-16 md:py-24">
+    <div class="container-site">
+      <h2 class="max-w-2xl text-3xl font-extrabold sm:text-4xl">Uma solução de crédito para cada momento</h2>
+      <p class="mt-3 max-w-2xl text-lg text-cinza">Escolha o seu perfil e veja como funciona, quem pode contratar e quais documentos separar.</p>
+
+      <ul class="mt-10 border-t-2 border-petroleo">
+        {services.map((s) => (
+          <li class="border-b border-linha">
+            <a href={`/${s.slug}`} class="group grid gap-2 py-6 md:grid-cols-[1fr_1.4fr_auto] md:items-center md:gap-8">
+              <div>
+                <h3 class="text-xl font-bold group-hover:text-verde sm:text-2xl">{s.name}</h3>
+                <p class="mt-1 text-sm text-cinza">{s.audience}</p>
+              </div>
+              <p class="text-tinta">{s.summary}</p>
+              <span class="font-bold text-verde underline-offset-4 group-hover:underline">Ver detalhes</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- COMO FUNCIONA + FORMULÁRIO -->
+  <section id="como-funciona" class="bg-nevoa py-16 md:py-24">
+    <div class="container-site grid gap-12 lg:grid-cols-2 lg:items-start">
+      <div>
+        <h2 class="text-3xl font-extrabold sm:text-4xl">Do pedido ao dinheiro na conta em 3 passos</h2>
+        <ol class="mt-10 space-y-8">
+          {steps.map((st, i) => (
+            <li class="grid grid-cols-[3.5rem_1fr] gap-4">
+              <span class="flex size-14 items-center justify-center rounded-full bg-petroleo font-display text-2xl font-extrabold text-white" aria-hidden="true">{i + 1}</span>
+              <div>
+                <h3 class="text-xl font-bold">{st.title}</h3>
+                <p class="mt-1 text-tinta">{st.text}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
+      <div id="simulacao" class="scroll-mt-28">
+        <SimulationForm id="form-home" />
+      </div>
+    </div>
+  </section>
+
+  <!-- POR QUE A RECONTERY -->
+  <section class="py-16 md:py-24">
+    <div class="container-site">
+      <h2 class="max-w-2xl text-3xl font-extrabold sm:text-4xl">Por que escolher a Recontery</h2>
+      <div class="mt-10 grid gap-x-10 gap-y-8 sm:grid-cols-2">
+        {reasons.map((r) => (
+          <div class="border-l-4 border-verde pl-5">
+            <h3 class="text-xl font-bold">{r.title}</h3>
+            <p class="mt-1">{r.text}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- SOBRE -->
+  <section id="sobre" class="bg-petroleo py-16 text-white md:py-24">
+    <div class="container-site grid gap-10 lg:grid-cols-[1fr_1fr]">
+      <h2 class="text-3xl font-extrabold text-white sm:text-4xl">Consultoria de crédito que coloca você no centro</h2>
+      <div class="space-y-4 text-lg text-white/85">
+        <p>
+          A Recontery nasceu para tornar o crédito consignado mais simples e honesto. Atuamos como correspondente bancário:
+          buscamos as melhores condições entre instituições financeiras parceiras e acompanhamos você até o dinheiro chegar.
+        </p>
+        <p>
+          E depois dele também. Se surgir uma dúvida sobre o contrato, uma portabilidade que valha a pena ou um novo momento
+          da sua vida financeira, você continua falando com a mesma equipe.
+        </p>
+        <p class="text-white/60">Sede em {site.address.city}/{site.address.state}, com atendimento digital para todo o Brasil.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- DEPOIMENTOS (só aparece com depoimentos reais cadastrados em site.ts) -->
+  {site.testimonials.length > 0 && (
+    <section class="py-16 md:py-24">
+      <div class="container-site">
+        <h2 class="text-3xl font-extrabold sm:text-4xl">Quem já contratou conta como foi</h2>
+        <div class="mt-10 grid gap-8 md:grid-cols-3">
+          {site.testimonials.map((t) => (
+            <blockquote class="border-t-4 border-ambar pt-5">
+              <p class="text-lg">“{t.text}”</p>
+              <footer class="mt-4 font-bold text-petroleo">{t.name}<span class="font-normal text-cinza">, {t.city}</span></footer>
+            </blockquote>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <!-- ALERTA CONTRA GOLPES -->
+  <section class="py-16 md:py-20" aria-labelledby="golpe-titulo">
+    <div class="container-site">
+      <div class="grid gap-6 rounded-2xl border-2 border-ambar bg-[#fff8ec] p-6 sm:p-10 md:grid-cols-[auto_1fr] md:items-start">
+        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#b86e0b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 3l9 16H3L12 3z" /><path d="M12 10v4" /><path d="M12 17.5v.01" />
+        </svg>
+        <div>
+          <h2 id="golpe-titulo" class="text-2xl font-extrabold sm:text-3xl">A Recontery nunca cobra valor antecipado para liberar crédito</h2>
+          <p class="mt-3 max-w-3xl text-lg">
+            Desconfie de quem pede depósito, PIX ou “taxa de liberação”, e nunca informe senhas. Nossos únicos canais oficiais
+            são o WhatsApp <strong>{site.whatsappDisplay}</strong>, o telefone <strong>{site.phone}</strong> e o e-mail
+            <strong>{site.email}</strong>.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="duvidas" class="pb-16 md:pb-24">
+    <div class="container-site grid gap-10 lg:grid-cols-[0.8fr_1.2fr]">
+      <div>
+        <h2 class="text-3xl font-extrabold sm:text-4xl">Dúvidas frequentes</h2>
+        <p class="mt-3 text-lg text-cinza">Não achou sua pergunta? Chame no WhatsApp e respondemos na hora.</p>
+      </div>
+      <Faq items={generalFaq} />
+    </div>
+  </section>
+
+  <!-- CHAMADA FINAL / CONTATO -->
+  <section id="contato" class="bg-verde py-16 text-white md:py-20">
+    <div class="container-site grid gap-10 lg:grid-cols-[1.2fr_1fr] lg:items-center">
+      <div>
+        <h2 class="text-3xl font-extrabold text-white sm:text-4xl">Descubra quanto você pode receber hoje</h2>
+        <p class="mt-3 text-lg text-white/90">Leva menos de 2 minutos e não tem custo.</p>
+        <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+          <a href={whatsappLink()} target="_blank" rel="noopener" class="btn-acao text-lg">Simular no WhatsApp</a>
+          <a href="#simulacao" class="btn border-2 border-white text-lg text-white hover:bg-white hover:text-verde">Preencher formulário</a>
+        </div>
+      </div>
+      <address class="space-y-2 text-lg not-italic text-white/90">
+        <p><strong class="text-white">WhatsApp:</strong> {site.whatsappDisplay}</p>
+        <p><strong class="text-white">Telefone:</strong> {site.phone}</p>
+        <p><strong class="text-white">E-mail:</strong> {site.email}</p>
+        <p><strong class="text-white">Horário:</strong> {site.hours}</p>
+      </address>
+    </div>
+  </section>
+</Base>
