@@ -2,9 +2,9 @@ import { defineConfig } from 'astro/config';
 import tailwindcss from '@tailwindcss/vite';
 import sitemap from '@astrojs/sitemap';
 
-// Troque pelo domínio final antes de divulgar (ex.: https://recontery.com.br)
+// Domínio oficial. Na Vercel, recontery.com.br redireciona (308) para o www.
 export default defineConfig({
-  site: 'https://recontery.com.br',
+  site: 'https://www.recontery.com.br',
   integrations: [sitemap({ filter: (page) => !page.includes('/obrigado') })],
   vite: { plugins: [tailwindcss()] },
 });
