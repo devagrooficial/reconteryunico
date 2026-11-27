@@ -19,7 +19,7 @@ npm run build    # gera a pasta dist/
 | Textos e FAQ de cada serviço | `src/data/services.ts` |
 | Textos da home | `src/pages/index.astro` |
 | Cores e fontes | `src/styles/global.css` |
-| Logo | `src/components/Logo.astro` e `public/favicon.svg` |
+| Logo | `public/brand/` (arquivos), `src/components/Logo.astro` e ícones `public/favicon.png` / `apple-touch-icon.png` |
 | Domínio final (SEO e sitemap) | `astro.config.mjs` e `public/robots.txt` |
 
 Procure por `[PREENCHER]` para achar todos os dados provisórios.
@@ -38,7 +38,7 @@ Cada `git push` na branch `main` publica automaticamente.
 ## Pendências antes de divulgar
 
 - [ ] Dados reais em `src/config/site.ts`
-- [ ] Logo definitivo
-- [ ] Imagem de compartilhamento `public/og.png` (1200×630)
+- [x] Logo definitivo
+- [x] Imagem de compartilhamento `public/og.png` (1200×630)
 - [ ] Revisão jurídica da Política de Privacidade e dos Termos de Uso
 - [ ] Confirmar com os bancos parceiros o texto de identificação de correspondente exigido por cada um

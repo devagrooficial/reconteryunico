@@ -25,6 +25,7 @@ const orgSchema = {
   legalName: site.legalName,
   description: site.description,
   url: Astro.site?.toString(),
+  logo: new URL('/brand/logo-recontery.png', Astro.site).toString(),
   telephone: site.phone,
   email: site.email,
   address: {
@@ -49,8 +50,10 @@ const orgSchema = {
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     {noindex && <meta name="robots" content="noindex" />}
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.png" type="image/png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta name="theme-color" content="#0f3d4c" />
+    <link rel="preload" as="image" href="/brand/logo-horizontal.webp" />
 
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="pt_BR" />
@@ -59,6 +62,8 @@ const orgSchema = {
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
