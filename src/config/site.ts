@@ -29,7 +29,7 @@ export const site = {
 
   dpo: {
     name: '[PREENCHER] Nome do encarregado',
-    email: 'privacidade@recontery.com.br', // [PREENCHER]
+    email: 'contato@recontery.com.br',
   },
 
   hours: 'Segunda a sexta, das 8h às 18h',
