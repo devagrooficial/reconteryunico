@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import SimulationForm from '../components/SimulationForm.astro';
 import Faq from '../components/Faq.astro';
+import Icon from '../components/Icon.astro';
 import { services, type Service } from '../data/services';
 import { whatsappLink } from '../config/site';
 
@@ -11,69 +12,136 @@ export function getStaticPaths() {
 
 const { service: s } = Astro.props as { service: Service };
 const others = services.filter((o) => o.slug !== s.slug);
+const benefitIcons = ['taxa', 'prazo', 'escudo'];
+const passos = [
+  { title: 'Simule', text: 'Preencha o formulário ou chame no WhatsApp.' },
+  { title: 'Compare', text: 'Receba as propostas por escrito, com CET.' },
+  { title: 'Envie os documentos', text: 'Por foto, direto pelo celular.' },
+  { title: 'Assine e receba', text: 'Após a aprovação do banco, o valor cai na conta.' },
+];
+
 const faqSchema = {
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
   mainEntity: s.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
 };
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Início', item: new URL('/', Astro.site).toString() },
+    { '@type': 'ListItem', position: 2, name: s.short, item: new URL(`/${s.slug}`, Astro.site).toString() },
+  ],
+};
 ---
 
-<Base title={s.seoTitle} description={s.seoDescription} schema={[faqSchema]}>
-  <section class="bg-petroleo text-white">
-    <div class="container-site grid gap-12 py-12 md:py-16 lg:grid-cols-[1.15fr_0.85fr] lg:items-start">
-      <div>
-        <nav aria-label="Você está em" class="text-sm text-white/70">
-          <a href="/" class="underline">Início</a> <span aria-hidden="true">/</span> <span>{s.short}</span>
+<Base title={s.seoTitle} description={s.seoDescription} schema={[faqSchema, breadcrumbSchema]}>
+  <section class="relative isolate overflow-hidden bg-petroleo text-white">
+    <div class="grade-fundo absolute inset-0 -z-10" aria-hidden="true"></div>
+    <div class="absolute -top-40 -right-40 -z-10 size-[34rem] rounded-full bg-verde/40 blur-3xl" aria-hidden="true"></div>
+
+    <div class="container-site grid gap-12 pt-10 pb-16 md:pt-14 md:pb-24 lg:grid-cols-[1.1fr_0.9fr] lg:items-start">
+      <div class="animate-subir lg:pt-6">
+        <nav aria-label="Você está em" class="flex items-center gap-2 text-sm text-white/65">
+          <a href="/" class="hover:text-white hover:underline">Início</a>
+          <span aria-hidden="true">/</span>
+          <span class="text-white/90" aria-current="page">{s.short}</span>
         </nav>
-        <h1 class="mt-5 text-4xl font-extrabold text-white sm:text-5xl">{s.headline}</h1>
-        <p class="mt-6 max-w-xl text-lg text-white/85">{s.intro}</p>
-        <p class="mt-6 inline-block rounded-full bg-white/10 px-4 py-2 text-white/90">Para quem é: {s.audience}</p>
+        <span class="mt-8 flex size-16 items-center justify-center rounded-2xl bg-white/10 text-ambar ring-1 ring-white/15">
+          <Icon name={s.icon} class="size-8" />
+        </span>
+        <h1 class="mt-6 text-4xl font-extrabold text-white sm:text-5xl lg:text-[3.4rem]">{s.headline}</h1>
+        <p class="mt-6 max-w-xl text-lg text-white/80 sm:text-xl">{s.intro}</p>
+        <div class="mt-8 flex max-w-xl items-start gap-3 rounded-2xl border border-white/10 bg-white/5 p-4 backdrop-blur">
+          <Icon name="usuario" class="mt-0.5 size-5 shrink-0 text-ambar" />
+          <p class="text-white/85"><strong class="text-white">Para quem é:</strong> {s.audience}</p>
+        </div>
       </div>
-      <SimulationForm id={`form-${s.slug}`} defaultProfile={s.profile} dark />
+      <div id="simulacao" class="animate-subir scroll-mt-28 [animation-delay:150ms]">
+        <SimulationForm id={`form-${s.slug}`} defaultProfile={s.profile} dark />
+      </div>
     </div>
   </section>
 
-  <section class="py-16 md:py-20">
+  <section class="py-20 md:py-24">
     <div class="container-site">
-      <h2 class="text-3xl font-extrabold sm:text-4xl">Vantagens</h2>
-      <div class="mt-10 grid gap-8 md:grid-cols-3">
-        {s.benefits.map((b) => (
-          <div class="border-l-4 border-verde pl-5">
-            <h3 class="text-xl font-bold">{b.title}</h3>
-            <p class="mt-1">{b.text}</p>
+      <div data-revelar>
+        <p class="eyebrow">Vantagens</p>
+        <h2 class="titulo-secao mt-3">Por que escolher esta linha</h2>
+      </div>
+      <div class="mt-12 grid gap-5 md:grid-cols-3">
+        {s.benefits.map((b, i) => (
+          <div class="cartao p-7 transition-all duration-300 hover:-translate-y-1 hover:shadow-elevado" data-revelar style={`--d:${i}`}>
+            <span class="flex size-12 items-center justify-center rounded-2xl bg-verde-50 text-verde"><Icon name={benefitIcons[i] ?? 'check'} class="size-6" /></span>
+            <h3 class="mt-6 text-xl font-bold">{b.title}</h3>
+            <p class="mt-2 text-cinza">{b.text}</p>
           </div>
         ))}
       </div>
     </div>
   </section>
 
-  <section class="bg-nevoa py-16 md:py-20">
-    <div class="container-site grid gap-12 lg:grid-cols-2">
-      <div>
-        <h2 class="text-3xl font-extrabold sm:text-4xl">Documentos para separar</h2>
-        <p class="mt-3 text-cinza">Você envia tudo por foto, pelo WhatsApp.</p>
+  <section class="bg-nevoa py-20 md:py-24">
+    <div class="container-site">
+      <div data-revelar>
+        <p class="eyebrow">Passo a passo</p>
+        <h2 class="titulo-secao mt-3">Como contratar</h2>
+      </div>
+      <ol class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        {passos.map((p, i) => (
+          <li class="relative rounded-3xl bg-white p-6 ring-1 ring-linha" data-revelar style={`--d:${i}`}>
+            <span class="font-display text-5xl font-extrabold text-verde/20" aria-hidden="true">0{i + 1}</span>
+            <h3 class="mt-2 text-xl font-bold">{p.title}</h3>
+            <p class="mt-1.5 text-cinza">{p.text}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="py-20 md:py-24">
+    <div class="container-site grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:items-start">
+      <div class="cartao p-7 sm:p-9 lg:sticky lg:top-28" data-revelar>
+        <span class="flex size-12 items-center justify-center rounded-2xl bg-ambar-50 text-ambar-600"><Icon name="documento" class="size-6" /></span>
+        <h2 class="mt-6 text-2xl font-extrabold sm:text-3xl">Documentos para separar</h2>
+        <p class="mt-2 text-cinza">Você envia tudo por foto, pelo WhatsApp.</p>
         <ul class="mt-6 space-y-3">
           {s.documents.map((d) => (
             <li class="flex gap-3">
-              <svg class="mt-1 shrink-0 text-verde" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
+              <span class="mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-full bg-verde text-white"><Icon name="check" class="size-3.5" stroke={3} /></span>
               <span>{d}</span>
             </li>
           ))}
         </ul>
       </div>
-      <div>
-        <h2 class="text-3xl font-extrabold sm:text-4xl">Perguntas sobre {s.short}</h2>
-        <div class="mt-6"><Faq items={s.faq} /></div>
-        <a href={whatsappLink(`Olá! Tenho uma dúvida sobre ${s.name}.`)} target="_blank" rel="noopener" class="btn-whats mt-8">Tirar dúvida no WhatsApp</a>
+      <div data-revelar style="--d:1">
+        <p class="eyebrow">Dúvidas</p>
+        <h2 class="titulo-secao mt-3">Perguntas sobre {s.short}</h2>
+        <div class="mt-8"><Faq items={s.faq} /></div>
+        <a href={whatsappLink(`Olá! Tenho uma dúvida sobre ${s.name}.`)} target="_blank" rel="noopener" class="btn-whats mt-8">
+          <Icon name="conversa" class="size-5" />
+          Tirar dúvida no WhatsApp
+        </a>
       </div>
     </div>
   </section>
 
-  <section class="py-16">
+  <section class="border-t border-linha bg-nevoa py-16 md:py-20">
     <div class="container-site">
-      <h2 class="text-2xl font-extrabold">Outras soluções da Recontery</h2>
-      <ul class="mt-6 flex flex-wrap gap-3">
-        {others.map((o) => <li><a href={`/${o.slug}`} class="btn-contorno">{o.short}</a></li>)}
+      <h2 class="text-2xl font-extrabold sm:text-3xl">Outras soluções da Recontery</h2>
+      <ul class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {others.map((o, i) => (
+          <li data-revelar style={`--d:${i}`}>
+            <a href={`/${o.slug}`} class="group flex h-full flex-col rounded-3xl border border-linha bg-white p-6 transition-all hover:-translate-y-1 hover:border-verde/40 hover:shadow-elevado">
+              <span class="flex size-11 items-center justify-center rounded-xl bg-verde-50 text-verde"><Icon name={o.icon} class="size-5" /></span>
+              <span class="mt-4 font-display text-lg font-bold text-petroleo">{o.short}</span>
+              <span class="mt-1 text-sm text-cinza">{o.summary}</span>
+              <span class="mt-auto inline-flex items-center gap-1.5 pt-4 text-sm font-bold text-verde">
+                Ver detalhes <Icon name="seta" class="size-4 transition-transform group-hover:translate-x-1" stroke={2.4} />
+              </span>
+            </a>
+          </li>
+        ))}
       </ul>
     </div>
   </section>

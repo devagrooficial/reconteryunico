@@ -1,26 +1,41 @@
 ---
 import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
 import { site } from '../config/site';
+
+const valores = [
+  { icon: 'conversa', text: 'Experiência com atendimento ou vendas, de preferência no mercado de crédito' },
+  { icon: 'olho', text: 'Comunicação clara, por telefone e por escrito' },
+  { icon: 'escudo', text: 'Certificação para correspondente bancário, ou disposição para obtê-la' },
+];
 ---
 
 <Base title="Trabalhe conosco" description="Seja consultor de crédito na Recontery. Envie seu currículo.">
+  <PageHero
+    eyebrow="Carreiras"
+    title="Venha crescer com a Recontery"
+    lead="Procuramos consultores de crédito que gostam de gente e de resultado. Se você explica bem, tem paciência para ouvir e quer trabalhar com transparência, queremos conhecer você."
+  />
   <section class="py-16 md:py-24">
     <div class="container-site max-w-3xl">
-      <h1 class="text-4xl font-extrabold sm:text-5xl">Venha crescer com a Recontery</h1>
-      <p class="mt-5 text-lg">
-        Procuramos consultores de crédito que gostam de gente e de resultado. Se você explica bem, tem paciência para ouvir e
-        quer trabalhar com transparência, queremos conhecer você.
-      </p>
-      <h2 class="mt-12 text-2xl font-extrabold">O que valorizamos</h2>
-      <ul class="mt-4 list-disc space-y-2 pl-6">
-        <li>Experiência com atendimento ou vendas, de preferência no mercado de crédito</li>
-        <li>Comunicação clara, por telefone e por escrito</li>
-        <li>Certificação para correspondente bancário, ou disposição para obtê-la</li>
+      <h2 class="text-2xl font-extrabold sm:text-3xl">O que valorizamos</h2>
+      <ul class="mt-8 grid gap-4">
+        {valores.map((v, i) => (
+          <li class="cartao flex items-center gap-4 p-5" data-revelar style={`--d:${i}`}>
+            <span class="flex size-12 shrink-0 items-center justify-center rounded-2xl bg-verde-50 text-verde"><Icon name={v.icon} class="size-6" /></span>
+            <span class="text-lg">{v.text}</span>
+          </li>
+        ))}
       </ul>
-      <p class="mt-10 text-lg">
-        Envie seu currículo para <a href={`mailto:${site.hrEmail}?subject=Currículo`} class="font-bold text-verde underline">{site.hrEmail}</a>
-        com o assunto “Currículo”.
-      </p>
+      <div class="mt-12 rounded-3xl bg-nevoa p-7 sm:p-9" data-revelar>
+        <p class="font-display text-xl font-bold text-petroleo">Como se candidatar</p>
+        <p class="mt-2 text-lg">Envie seu currículo com o assunto “Currículo”.</p>
+        <a href={`mailto:${site.hrEmail}?subject=Currículo`} class="btn-acao mt-6">
+          <Icon name="email" class="size-5" />
+          {site.hrEmail}
+        </a>
+      </div>
     </div>
   </section>
 </Base>

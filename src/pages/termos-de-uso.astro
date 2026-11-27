@@ -1,13 +1,14 @@
 ---
 import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
 import { site } from '../config/site';
 ---
 
 <Base title="Termos de Uso" description="Condições de uso do site da Recontery.">
-  <section class="py-16 md:py-20">
+  <PageHero eyebrow="Institucional" title="Termos de Uso" />
+  <section class="py-14 md:py-20">
     <article class="container-site prose-legal max-w-3xl">
-      <h1 class="text-4xl font-extrabold">Termos de Uso</h1>
-      <p class="mt-4 text-cinza">Modelo inicial. Revise com a assessoria jurídica da Recontery antes da publicação definitiva.</p>
+      <p class="rounded-2xl border border-ambar/40 bg-ambar-50 px-5 py-4 text-sm">Modelo inicial. Revise com a assessoria jurídica da Recontery antes da publicação definitiva.</p>
 
       <h2>1. Sobre o site</h2>
       <p>Este site é mantido por {site.legalName}, CNPJ {site.cnpj}, correspondente bancário nos termos da Resolução CMN nº 4.935/2021.</p>

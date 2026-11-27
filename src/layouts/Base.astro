@@ -43,6 +43,7 @@ const orgSchema = {
 <html lang="pt-BR">
   <head>
     <meta charset="utf-8" />
+    <script is:inline>document.documentElement.classList.add('js');</script>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
@@ -70,7 +71,7 @@ const orgSchema = {
     <script type="application/ld+json" set:html={JSON.stringify([orgSchema, ...schema])} />
   </head>
   <body class="flex min-h-screen flex-col">
-    <a href="#conteudo" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[60] focus:rounded focus:bg-white focus:px-4 focus:py-2">
+    <a href="#conteudo" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[60] focus:rounded-lg focus:bg-white focus:px-4 focus:py-2 focus:font-bold focus:text-petroleo focus:shadow-elevado">
       Ir para o conteúdo
     </a>
     <Header />
@@ -80,5 +81,26 @@ const orgSchema = {
     <Footer />
     <WhatsFloat />
     <CookieBanner />
+
+    <script>
+      // Revela elementos marcados com data-revelar quando entram na tela.
+      const alvos = document.querySelectorAll<HTMLElement>('[data-revelar]');
+      if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver(
+          (entradas) => {
+            entradas.forEach((e) => {
+              if (e.isIntersecting) {
+                e.target.classList.add('visivel');
+                io.unobserve(e.target);
+              }
+            });
+          },
+          { rootMargin: '0px 0px -8% 0px', threshold: 0.08 },
+        );
+        alvos.forEach((el) => io.observe(el));
+      } else {
+        alvos.forEach((el) => el.classList.add('visivel'));
+      }
+    </script>
   </body>
 </html>

@@ -2,18 +2,38 @@
 
 @theme {
   --color-petroleo: #0f3d4c;
+  --color-petroleo-700: #164e60;
   --color-petroleo-900: #0a2c37;
+  --color-petroleo-950: #061e26;
   --color-verde: #14866d;
+  --color-verde-700: #0f6d58;
   --color-verde-50: #e8f4f0;
+  --color-verde-100: #cfe9e1;
   --color-ambar: #f2a541;
   --color-ambar-600: #d98a1f;
-  --color-nevoa: #f6f8f7;
+  --color-ambar-50: #fff6e8;
+  --color-nevoa: #f4f7f6;
   --color-tinta: #1b2a2f;
   --color-cinza: #56666b;
-  --color-linha: #d8e0de;
+  --color-linha: #dde5e3;
 
   --font-display: 'Bricolage Grotesque', system-ui, sans-serif;
   --font-sans: 'Atkinson Hyperlegible', system-ui, sans-serif;
+
+  --shadow-suave: 0 1px 2px rgb(15 61 76 / 0.04), 0 8px 24px -8px rgb(15 61 76 / 0.12);
+  --shadow-elevado: 0 2px 4px rgb(15 61 76 / 0.04), 0 24px 48px -16px rgb(15 61 76 / 0.28);
+
+  --animate-subir: subir 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  @keyframes subir {
+    from {
+      opacity: 0;
+      transform: translateY(18px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
 }
 
 @layer base {
@@ -30,17 +50,21 @@
   h2,
   h3 {
     @apply font-display text-petroleo;
-    letter-spacing: -0.015em;
-    line-height: 1.12;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
     text-wrap: balance;
   }
   p {
     text-wrap: pretty;
   }
+  ::selection {
+    background: var(--color-ambar);
+    color: var(--color-petroleo-900);
+  }
   :focus-visible {
     outline: 3px solid var(--color-ambar);
     outline-offset: 2px;
-    border-radius: 4px;
+    border-radius: 6px;
   }
   @media (prefers-reduced-motion: reduce) {
     html {
@@ -59,30 +83,73 @@
   @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
 }
 @utility btn {
-  @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 font-bold transition-colors;
+  @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 text-center font-bold whitespace-nowrap transition-all duration-200 active:scale-[0.98];
 }
 @utility btn-acao {
-  @apply btn bg-ambar text-petroleo-900 hover:bg-ambar-600;
+  @apply btn bg-ambar text-petroleo-900 shadow-[0_8px_20px_-8px_rgb(242_165_65/0.7)] hover:-translate-y-0.5 hover:bg-ambar-600;
 }
 @utility btn-whats {
-  @apply btn bg-verde text-white hover:bg-[#0f6d58];
+  @apply btn bg-verde text-white hover:bg-verde-700;
 }
 @utility btn-contorno {
-  @apply btn border-2 border-petroleo text-petroleo hover:bg-petroleo hover:text-white;
+  @apply btn border-2 border-petroleo/20 text-petroleo hover:border-petroleo hover:bg-petroleo hover:text-white;
+}
+@utility btn-fantasma {
+  @apply btn border-2 border-white/30 text-white hover:border-white hover:bg-white hover:text-petroleo;
 }
 @utility campo {
-  @apply mt-1 block min-h-12 w-full rounded-lg border border-linha bg-white px-4 text-base text-tinta focus:border-verde focus:outline-none focus:ring-2 focus:ring-verde/30;
+  @apply mt-1.5 block min-h-13 w-full rounded-xl border border-linha bg-nevoa/60 px-4 text-base font-normal text-tinta transition-colors placeholder:text-cinza/60 hover:border-cinza/40 focus:border-verde focus:bg-white focus:outline-none focus:ring-4 focus:ring-verde/15;
+}
+@utility eyebrow {
+  @apply inline-flex items-center gap-2 text-sm font-bold tracking-[0.12em] text-verde uppercase;
+}
+@utility titulo-secao {
+  @apply text-3xl font-extrabold sm:text-4xl lg:text-[2.75rem];
+}
+@utility cartao {
+  @apply rounded-3xl border border-linha bg-white shadow-suave;
 }
 
 @layer components {
+  /* Revelação suave ao rolar (ativada por script em Base.astro) */
+  .js [data-revelar] {
+    opacity: 0;
+    transform: translateY(18px);
+    transition:
+      opacity 0.7s cubic-bezier(0.2, 0.7, 0.2, 1),
+      transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+    transition-delay: calc(var(--d, 0) * 90ms);
+  }
+  .js [data-revelar].visivel {
+    opacity: 1;
+    transform: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .js [data-revelar] {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  .grade-fundo {
+    background-image:
+      linear-gradient(rgb(255 255 255 / 0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgb(255 255 255 / 0.05) 1px, transparent 1px);
+    background-size: 56px 56px;
+    mask-image: radial-gradient(ellipse 80% 70% at 30% 40%, #000 30%, transparent 75%);
+  }
+
   .prose-legal h2 {
-    @apply mt-10 mb-3 text-2xl;
+    @apply mt-12 mb-3 text-2xl;
   }
   .prose-legal p,
   .prose-legal li {
     @apply mb-3 text-tinta;
   }
   .prose-legal ul {
-    @apply list-disc pl-6;
+    @apply list-disc pl-6 marker:text-verde;
+  }
+  .prose-legal a {
+    @apply font-bold text-verde underline underline-offset-2;
   }
 }

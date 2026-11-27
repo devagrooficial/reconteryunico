@@ -1,13 +1,21 @@
 ---
 import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { services } from '../data/services';
 ---
 
 <Base title="Página não encontrada" noindex>
-  <section class="py-24">
-    <div class="container-site max-w-xl text-center">
-      <h1 class="text-4xl font-extrabold">Esta página não existe</h1>
-      <p class="mt-4 text-lg text-cinza">O endereço pode ter mudado. Volte ao início para ver nossos serviços ou fazer uma simulação.</p>
-      <a href="/" class="btn-acao mt-8">Voltar ao início</a>
+  <section class="py-20 md:py-28">
+    <div class="container-site max-w-2xl text-center">
+      <p class="font-display text-8xl font-extrabold text-verde/20">404</p>
+      <h1 class="mt-2 text-4xl font-extrabold sm:text-5xl">Esta página não existe</h1>
+      <p class="mt-4 text-lg text-cinza">O endereço pode ter mudado. Volte ao início ou escolha um dos nossos serviços.</p>
+      <a href="/" class="btn-acao mt-8">Voltar ao início <Icon name="seta" class="size-5" stroke={2.4} /></a>
+      <ul class="mt-12 flex flex-wrap justify-center gap-3">
+        {services.map((s) => (
+          <li><a href={`/${s.slug}`} class="btn-contorno min-h-11 px-5 text-base"><Icon name={s.icon} class="size-5" />{s.short}</a></li>
+        ))}
+      </ul>
     </div>
   </section>
 </Base>

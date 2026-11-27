@@ -1,6 +1,7 @@
 ---
 // O formulário não tem backend: monta uma mensagem pronta e abre o WhatsApp da Recontery.
 // Para integrar com CRM/e-mail no futuro, troque o handler do submit.
+import Icon from './Icon.astro';
 import { profiles, amounts } from '../data/services';
 import { site } from '../config/site';
 
@@ -14,50 +15,75 @@ const { id = 'simulacao', title = 'Faça sua simulação gratuita', defaultProfi
 ---
 
 <form
-  class:list={['simulation-form rounded-2xl p-6 sm:p-8', dark ? 'bg-white shadow-xl' : 'border border-linha bg-white']}
+  class:list={['simulation-form relative rounded-3xl bg-white p-6 text-tinta sm:p-8', dark ? 'shadow-elevado' : 'border border-linha shadow-elevado']}
   data-whatsapp={site.whatsapp}
   id={id}
   novalidate
 >
-  <h2 class="text-2xl font-bold">{title}</h2>
-  <p class="mt-1 text-cinza">Leva menos de 2 minutos. Um consultor responde pelo WhatsApp.</p>
+  <div class="flex items-start justify-between gap-4">
+    <div>
+      <h2 class="text-2xl font-bold sm:text-[1.7rem]">{title}</h2>
+      <p class="mt-1.5 text-cinza">Leva menos de 2 minutos. Um consultor responde pelo WhatsApp.</p>
+    </div>
+    <span class="hidden size-12 shrink-0 items-center justify-center rounded-2xl bg-verde-50 text-verde sm:flex">
+      <Icon name="raio" class="size-6" />
+    </span>
+  </div>
 
-  <div class="mt-5 grid gap-4">
-    <label class="block font-bold">
+  <div class="mt-6 grid gap-4 sm:grid-cols-2">
+    <label class="block font-bold sm:col-span-2">
       Seu nome
-      <input class="campo font-normal" name="nome" type="text" autocomplete="name" required />
+      <input class="campo" name="nome" type="text" autocomplete="name" placeholder="Como podemos te chamar?" required />
     </label>
-    <label class="block font-bold">
+    <label class="block font-bold sm:col-span-2">
       WhatsApp com DDD
-      <input class="campo font-normal" name="whats" type="tel" inputmode="tel" autocomplete="tel" placeholder="(65) 99999-9999" required />
+      <input class="campo" name="whats" type="tel" inputmode="tel" autocomplete="tel" placeholder="(65) 99999-9999" maxlength="16" required />
     </label>
     <label class="block font-bold">
       Você é
-      <select class="campo font-normal" name="perfil" required>
+      <select class="campo" name="perfil" required>
         <option value="" disabled selected={!defaultProfile}>Escolha uma opção</option>
         {profiles.map((p) => <option value={p} selected={p === defaultProfile}>{p}</option>)}
       </select>
     </label>
     <label class="block font-bold">
       Valor que precisa
-      <select class="campo font-normal" name="valor">
+      <select class="campo" name="valor">
         {amounts.map((a) => <option value={a}>{a}</option>)}
       </select>
     </label>
-    <label class="flex items-start gap-3 text-sm text-cinza">
-      <input type="checkbox" name="lgpd" required class="mt-1 size-5 shrink-0 accent-verde" />
-      <span>Autorizo o uso dos meus dados para esta simulação, conforme a <a href="/privacidade" class="underline">Política de Privacidade</a>.</span>
+    <label class="flex cursor-pointer items-start gap-3 rounded-xl bg-nevoa p-3 text-sm text-cinza sm:col-span-2">
+      <input type="checkbox" name="lgpd" required class="mt-0.5 size-5 shrink-0 accent-verde" />
+      <span>Autorizo o uso dos meus dados para esta simulação, conforme a <a href="/privacidade" class="font-bold text-verde underline">Política de Privacidade</a>.</span>
     </label>
   </div>
 
-  <p class="form-erro mt-4 hidden rounded-lg bg-red-50 px-4 py-3 text-sm font-bold text-red-800" role="alert"></p>
+  <p class="form-erro mt-4 hidden items-start gap-2 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-bold text-red-800" role="alert" aria-live="assertive"></p>
 
-  <button type="submit" class="btn-acao mt-5 w-full text-lg">Quero minha simulação</button>
-  <p class="mt-3 text-center text-sm text-cinza">Simular não tem custo e não gera compromisso.</p>
+  <button type="submit" class="btn-acao mt-5 min-h-14 w-full text-lg">
+    Quero minha simulação
+    <Icon name="seta" class="size-5" stroke={2.4} />
+  </button>
+  <p class="mt-4 flex items-center justify-center gap-2 text-center text-sm text-cinza">
+    <Icon name="cadeado" class="size-4" />
+    Gratuito, sem compromisso e sem pedir senhas.
+  </p>
 </form>
 
 <script>
+  // Máscara simples de telefone: (65) 99999-9999
+  const mascarar = (v: string) => {
+    const d = v.replace(/\D/g, '').slice(0, 11);
+    if (d.length <= 2) return d.length ? `(${d}` : '';
+    if (d.length <= 6) return `(${d.slice(0, 2)}) ${d.slice(2)}`;
+    if (d.length <= 10) return `(${d.slice(0, 2)}) ${d.slice(2, 6)}-${d.slice(6)}`;
+    return `(${d.slice(0, 2)}) ${d.slice(2, 7)}-${d.slice(7)}`;
+  };
+
   document.querySelectorAll<HTMLFormElement>('form.simulation-form').forEach((form) => {
+    const tel = form.querySelector<HTMLInputElement>('input[name="whats"]');
+    tel?.addEventListener('input', () => (tel.value = mascarar(tel.value)));
+
     form.addEventListener('submit', (e) => {
       e.preventDefault();
       const data = new FormData(form);
@@ -67,18 +93,24 @@ const { id = 'simulacao', title = 'Faça sua simulação gratuita', defaultProfi
       const valor = String(data.get('valor') || '');
       const erro = form.querySelector<HTMLElement>('.form-erro')!;
 
-      const problemas: string[] = [];
-      if (nome.length < 2) problemas.push('informe seu nome');
-      if (whats.length < 10) problemas.push('informe o WhatsApp com DDD');
-      if (!perfil) problemas.push('escolha o seu perfil');
-      if (!data.get('lgpd')) problemas.push('marque a autorização de uso dos dados');
+      const problemas: { msg: string; campo: string }[] = [];
+      if (nome.length < 2) problemas.push({ msg: 'informe seu nome', campo: 'nome' });
+      if (whats.length < 10) problemas.push({ msg: 'informe o WhatsApp com DDD', campo: 'whats' });
+      if (!perfil) problemas.push({ msg: 'escolha o seu perfil', campo: 'perfil' });
+      if (!data.get('lgpd')) problemas.push({ msg: 'marque a autorização de uso dos dados', campo: 'lgpd' });
+
+      form.querySelectorAll('[aria-invalid]').forEach((el) => el.removeAttribute('aria-invalid'));
 
       if (problemas.length) {
-        erro.textContent = `Para continuar, ${problemas.join(', ')}.`;
+        erro.textContent = `Para continuar, ${problemas.map((p) => p.msg).join(', ')}.`;
         erro.classList.remove('hidden');
+        erro.classList.add('flex');
+        problemas.forEach((p) => form.querySelector(`[name="${p.campo}"]`)?.setAttribute('aria-invalid', 'true'));
+        form.querySelector<HTMLElement>(`[name="${problemas[0].campo}"]`)?.focus();
         return;
       }
       erro.classList.add('hidden');
+      erro.classList.remove('flex');
 
       const msg = [
         'Olá! Quero uma simulação de crédito.',
@@ -93,3 +125,10 @@ const { id = 'simulacao', title = 'Faça sua simulação gratuita', defaultProfi
     });
   });
 </script>
+
+<style>
+  form :global([aria-invalid='true']) {
+    border-color: rgb(220 38 38);
+    box-shadow: 0 0 0 4px rgb(220 38 38 / 0.12);
+  }
+</style>

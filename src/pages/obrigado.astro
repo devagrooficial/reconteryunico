@@ -1,21 +1,35 @@
 ---
 import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
 import { whatsappLink } from '../config/site';
+
+const proximos = [
+  'Envie a mensagem que abrimos no WhatsApp',
+  'Um consultor confirma seus dados e consulta as opções',
+  'Você recebe as propostas por escrito e decide com calma',
+];
 ---
 
 <Base title="Recebemos seu pedido" noindex>
   <section class="py-20 md:py-28">
     <div class="container-site max-w-2xl text-center">
-      <span class="mx-auto flex size-16 items-center justify-center rounded-full bg-verde-50 text-verde">
-        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
+      <span class="mx-auto flex size-20 animate-subir items-center justify-center rounded-full bg-verde text-white shadow-elevado">
+        <Icon name="check" class="size-10" stroke={2.8} />
       </span>
-      <h1 class="mt-6 text-4xl font-extrabold">Recebemos seu pedido de simulação</h1>
+      <h1 class="mt-8 text-4xl font-extrabold sm:text-5xl">Recebemos seu pedido de simulação</h1>
       <p class="mt-4 text-lg text-cinza">
-        Abrimos o WhatsApp com seus dados. Envie a mensagem para que um consultor comece a sua simulação.
-        Se a janela não abriu, use o botão abaixo.
+        Abrimos o WhatsApp com seus dados. Se a janela não abriu, use o botão abaixo.
       </p>
-      <div class="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
-        <a href={whatsappLink()} target="_blank" rel="noopener" class="btn-whats text-lg">Abrir o WhatsApp</a>
+      <ol class="cartao mx-auto mt-10 grid gap-4 p-6 text-left sm:p-8">
+        {proximos.map((p, i) => (
+          <li class="flex items-center gap-4">
+            <span class="flex size-9 shrink-0 items-center justify-center rounded-full bg-verde-50 font-display font-extrabold text-verde">{i + 1}</span>
+            <span>{p}</span>
+          </li>
+        ))}
+      </ol>
+      <div class="mt-10 flex flex-col justify-center gap-3 sm:flex-row">
+        <a href={whatsappLink()} target="_blank" rel="noopener" class="btn-whats text-lg"><Icon name="conversa" class="size-5" />Abrir o WhatsApp</a>
         <a href="/" class="btn-contorno text-lg">Voltar ao início</a>
       </div>
     </div>

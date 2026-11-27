@@ -1,0 +1,24 @@
+---
+// Cabeçalho das páginas internas (legais, trabalhe conosco).
+interface Props {
+  eyebrow?: string;
+  title: string;
+  lead?: string;
+}
+const { eyebrow, title, lead } = Astro.props;
+---
+
+<section class="relative isolate overflow-hidden bg-petroleo text-white">
+  <div class="grade-fundo absolute inset-0 -z-10" aria-hidden="true"></div>
+  <div class="absolute -top-40 -right-40 -z-10 size-[30rem] rounded-full bg-verde/35 blur-3xl" aria-hidden="true"></div>
+  <div class="container-site max-w-3xl animate-subir py-14 md:py-20">
+    <nav aria-label="Você está em" class="flex items-center gap-2 text-sm text-white/65">
+      <a href="/" class="hover:text-white hover:underline">Início</a>
+      <span aria-hidden="true">/</span>
+      <span class="text-white/90" aria-current="page">{title}</span>
+    </nav>
+    {eyebrow && <p class="eyebrow mt-8 text-ambar">{eyebrow}</p>}
+    <h1 class:list={['text-4xl font-extrabold text-white sm:text-5xl', eyebrow ? 'mt-3' : 'mt-8']}>{title}</h1>
+    {lead && <p class="mt-5 text-lg text-white/80">{lead}</p>}
+  </div>
+</section>

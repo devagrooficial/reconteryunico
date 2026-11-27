@@ -12,6 +12,7 @@ export interface Service {
   documents: string[];
   faq: { q: string; a: string }[];
   profile: string; // valor usado no formulário
+  icon: string; // nome do ícone em components/Icon.astro
 }
 
 const baseDocs = [
@@ -51,6 +52,7 @@ export const services: Service[] = [
       },
     ],
     profile: 'Servidor público',
+    icon: 'predio',
   },
   {
     slug: 'aposentado-inss',
@@ -81,6 +83,7 @@ export const services: Service[] = [
       },
     ],
     profile: 'Aposentado ou pensionista INSS',
+    icon: 'usuario',
   },
   {
     slug: 'bpc-loas',
@@ -116,6 +119,7 @@ export const services: Service[] = [
       },
     ],
     profile: 'Beneficiário BPC/LOAS',
+    icon: 'coracao',
   },
   {
     slug: 'previdenciario',
@@ -147,6 +151,7 @@ export const services: Service[] = [
       },
     ],
     profile: 'Servidor federal acima do limite de idade',
+    icon: 'calendario',
   },
   {
     slug: 'fgts',
@@ -181,6 +186,7 @@ export const services: Service[] = [
       },
     ],
     profile: 'Trabalhador CLT com FGTS',
+    icon: 'carteira',
   },
 ];
 

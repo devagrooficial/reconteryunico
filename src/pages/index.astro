@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import ProposalCard from '../components/ProposalCard.astro';
 import SimulationForm from '../components/SimulationForm.astro';
 import Faq from '../components/Faq.astro';
+import Icon from '../components/Icon.astro';
 import { site, whatsappLink } from '../config/site';
 import { services, generalFaq } from '../data/services';
 
@@ -10,17 +11,26 @@ import { services, generalFaq } from '../data/services';
 const filled = site.stats.filter((s) => s.value);
 const stats = filled.length >= 2 ? filled : [];
 
+const garantias = ['Simulação gratuita', 'Sem compromisso', 'Atendimento humano'];
+
 const steps = [
-  { title: 'Conte o que você precisa', text: 'Preencha o formulário ou chame no WhatsApp. Pedimos só o essencial.' },
-  { title: 'Receba as propostas', text: 'Um consultor compara os bancos e explica parcela, prazo, taxa e Custo Efetivo Total.' },
-  { title: 'Decida com calma', text: 'Se gostar, você assina pelo celular e o valor cai na sua conta após a aprovação do banco.' },
+  { icon: 'conversa', title: 'Conte o que você precisa', text: 'Preencha o formulário ou chame no WhatsApp. Pedimos só o essencial.' },
+  { icon: 'olho', title: 'Receba as propostas', text: 'Um consultor compara os bancos e explica parcela, prazo, taxa e Custo Efetivo Total.' },
+  { icon: 'check', title: 'Decida com calma', text: 'Se gostar, você assina pelo celular e o valor cai na sua conta após a aprovação do banco.' },
 ];
 
 const reasons = [
-  { title: 'Transparência total', text: 'Você conhece todos os custos antes de assinar. Nada aparece depois.' },
-  { title: 'Gente de verdade', text: 'Atendimento humano, no seu ritmo. Se preferir, marcamos um horário.' },
-  { title: 'Dados protegidos', text: 'Seguimos a LGPD e nunca pedimos senhas de banco ou do Meu INSS.' },
-  { title: 'Sem sair de casa', text: 'Simulação, envio de documentos e assinatura são feitos pelo celular.' },
+  { icon: 'olho', title: 'Transparência total', text: 'Você conhece todos os custos antes de assinar. Nada aparece depois.' },
+  { icon: 'conversa', title: 'Gente de verdade', text: 'Atendimento humano, no seu ritmo. Se preferir, marcamos um horário.' },
+  { icon: 'cadeado', title: 'Dados protegidos', text: 'Seguimos a LGPD e nunca pedimos senhas de banco ou do Meu INSS.' },
+  { icon: 'celular', title: 'Sem sair de casa', text: 'Simulação, envio de documentos e assinatura são feitos pelo celular.' },
+];
+
+const compromissos = [
+  'Mostrar todas as propostas por escrito antes da assinatura',
+  'Explicar taxa, prazo e CET em linguagem simples',
+  'Nunca cobrar valor antecipado para liberar crédito',
+  'Continuar ao seu lado depois que o dinheiro cair',
 ];
 
 const faqSchema = {
@@ -32,38 +42,79 @@ const faqSchema = {
 
 <Base schema={[faqSchema]}>
   <!-- HERO -->
-  <section class="relative overflow-hidden bg-petroleo text-white">
-    <div class="container-site grid items-center gap-12 py-14 md:py-20 lg:grid-cols-[1.1fr_0.9fr]">
-      <div>
-        <h1 class="text-4xl font-extrabold text-white sm:text-5xl lg:text-[3.6rem]">
-          Crédito consignado com clareza, do primeiro contato à última parcela.
-        </h1>
-        <p class="mt-6 max-w-xl text-lg text-white/85 sm:text-xl">
-          Comparamos as condições de vários bancos e mostramos parcela, prazo e valor líquido antes de você decidir.
-          Simular não custa nada e não gera compromisso.
+  <section class="relative isolate overflow-hidden bg-petroleo text-white">
+    <div class="grade-fundo absolute inset-0 -z-10" aria-hidden="true"></div>
+    <div class="absolute -top-40 -right-40 -z-10 size-[36rem] rounded-full bg-verde/40 blur-3xl" aria-hidden="true"></div>
+    <div class="absolute -bottom-56 -left-32 -z-10 size-[30rem] rounded-full bg-ambar/15 blur-3xl" aria-hidden="true"></div>
+
+    <div class="container-site grid items-center gap-14 pt-14 pb-20 md:pt-20 md:pb-28 lg:grid-cols-[1.1fr_0.9fr]">
+      <div class="animate-subir">
+        <p class="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 py-1.5 pr-4 pl-1.5 text-sm text-white/85 backdrop-blur">
+          <span class="rounded-full bg-ambar px-2.5 py-0.5 font-bold whitespace-nowrap text-petroleo-900">Correspondente bancário</span>
+          <span class="whitespace-nowrap">Consignado e FGTS</span>
         </p>
-        <div class="mt-8 flex flex-col gap-3 sm:flex-row">
-          <a href="#simulacao" class="btn-acao text-lg">Fazer minha simulação</a>
-          <a href={whatsappLink()} target="_blank" rel="noopener" class="btn border-2 border-white/60 text-lg text-white hover:bg-white hover:text-petroleo">
+        <h1 class="mt-6 text-[2.6rem] font-extrabold text-white sm:text-6xl lg:text-[4.1rem]">
+          Crédito consignado com <span class="relative whitespace-nowrap text-ambar">clareza<svg class="absolute -bottom-2 left-0 w-full" viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true"><path d="M2 9c40-6 120-8 196-3" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" /></svg></span>, do primeiro contato à última parcela.
+        </h1>
+        <p class="mt-7 max-w-xl text-lg text-white/80 sm:text-xl">
+          Comparamos as condições de vários bancos e mostramos parcela, prazo e valor líquido antes de você decidir.
+        </p>
+        <div class="mt-9 flex flex-col gap-3 sm:flex-row">
+          <a href="#simulacao" class="btn-acao min-h-14 px-8 text-lg">
+            Fazer minha simulação
+            <Icon name="seta" class="size-5" stroke={2.4} />
+          </a>
+          <a href={whatsappLink()} target="_blank" rel="noopener" class="btn-fantasma min-h-14 px-8 text-lg">
+            <Icon name="conversa" class="size-5" />
             Falar no WhatsApp
           </a>
         </div>
-        <p class="mt-6 text-white/70">Para servidores públicos, aposentados e pensionistas do INSS, BPC/LOAS e quem tem saldo no FGTS.</p>
+        <ul class="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-white/75">
+          {garantias.map((g) => (
+            <li class="flex items-center gap-2">
+              <span class="flex size-5 items-center justify-center rounded-full bg-verde text-white"><Icon name="check" class="size-3.5" stroke={3} /></span>
+              {g}
+            </li>
+          ))}
+        </ul>
       </div>
-      <ProposalCard />
+      <div class="animate-subir [animation-delay:150ms]">
+        <ProposalCard />
+      </div>
+    </div>
+  </section>
+
+  <!-- PERFIS: atalho rápido -->
+  <section aria-labelledby="perfil-titulo" class="relative z-10 -mt-10 md:-mt-12">
+    <div class="container-site">
+      <div class="cartao p-5 sm:p-6" data-revelar>
+        <p id="perfil-titulo" class="px-1 font-display text-lg font-bold text-petroleo">Qual é o seu perfil?</p>
+        <ul class="mt-4 grid gap-2 sm:grid-cols-2 lg:grid-cols-5">
+          {services.map((s) => (
+            <li>
+              <a href={`/${s.slug}`} class="group flex h-full items-center gap-3 rounded-2xl border border-linha p-3 transition-all hover:-translate-y-0.5 hover:border-verde hover:bg-verde-50">
+                <span class="flex size-10 shrink-0 items-center justify-center rounded-xl bg-verde-50 text-verde transition-colors group-hover:bg-verde group-hover:text-white">
+                  <Icon name={s.icon} class="size-5" />
+                </span>
+                <span class="font-bold leading-tight text-petroleo">{s.short}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
     </div>
   </section>
 
   <!-- FAIXA DE CONFIANÇA -->
   {(stats.length > 0 || site.banks.length > 0) && (
-    <section class="border-b border-linha bg-nevoa">
-      <div class="container-site py-8">
+    <section class="pt-14">
+      <div class="container-site">
         {stats.length > 0 && (
           <dl class="grid grid-cols-2 gap-6 md:grid-cols-4">
             {stats.map((s) => (
-              <div>
+              <div class="border-l-2 border-verde pl-4">
                 <dt class="sr-only">{s.label}</dt>
-                <dd class="font-display text-3xl font-extrabold text-petroleo">{s.value}</dd>
+                <dd class="font-display text-3xl font-extrabold text-petroleo sm:text-4xl">{s.value}</dd>
                 <dd class="text-cinza">{s.label}</dd>
               </div>
             ))}
@@ -77,21 +128,47 @@ const faqSchema = {
   )}
 
   <!-- SERVIÇOS -->
-  <section id="servicos" class="py-16 md:py-24">
+  <section id="servicos" class="py-20 md:py-28">
     <div class="container-site">
-      <h2 class="max-w-2xl text-3xl font-extrabold sm:text-4xl">Uma solução de crédito para cada momento</h2>
-      <p class="mt-3 max-w-2xl text-lg text-cinza">Escolha o seu perfil e veja como funciona, quem pode contratar e quais documentos separar.</p>
+      <div class="grid gap-6 md:grid-cols-[1fr_auto] md:items-end">
+        <div data-revelar>
+          <p class="eyebrow">Nossas soluções</p>
+          <h2 class="titulo-secao mt-3 max-w-2xl">Uma solução de crédito para cada momento</h2>
+          <p class="mt-4 max-w-2xl text-lg text-cinza">Veja como funciona, quem pode contratar e quais documentos separar.</p>
+        </div>
+      </div>
 
-      <ul class="mt-10 border-t-2 border-petroleo">
-        {services.map((s) => (
-          <li class="border-b border-linha">
-            <a href={`/${s.slug}`} class="group grid gap-2 py-6 md:grid-cols-[1fr_1.4fr_auto] md:items-center md:gap-8">
-              <div>
-                <h3 class="text-xl font-bold group-hover:text-verde sm:text-2xl">{s.name}</h3>
-                <p class="mt-1 text-sm text-cinza">{s.audience}</p>
-              </div>
-              <p class="text-tinta">{s.summary}</p>
-              <span class="font-bold text-verde underline-offset-4 group-hover:underline">Ver detalhes</span>
+      <ul class="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+        {services.map((s, i) => (
+          <li data-revelar style={`--d:${i}`} class:list={[i === 0 && 'md:col-span-2']}>
+            <a
+              href={`/${s.slug}`}
+              class:list={[
+                'group relative flex h-full flex-col overflow-hidden rounded-3xl border p-7 transition-all duration-300 hover:-translate-y-1 hover:shadow-elevado',
+                i === 0 ? 'border-petroleo bg-petroleo text-white' : 'border-linha bg-white hover:border-verde/40',
+              ]}
+            >
+              <span class:list={['flex size-14 items-center justify-center rounded-2xl', i === 0 ? 'bg-white/10 text-ambar' : 'bg-verde-50 text-verde']}>
+                <Icon name={s.icon} class="size-7" />
+              </span>
+              <h3 class:list={['mt-6 text-2xl font-bold', i === 0 && 'text-white']}>{s.name}</h3>
+              <p class:list={['mt-2 text-sm', i === 0 ? 'text-white/65' : 'text-cinza']}>{s.audience}</p>
+              <p class:list={['mt-4', i === 0 ? 'text-white/85' : 'text-tinta']}>{s.summary}</p>
+              {i === 0 && (
+                <ul class="mt-6 hidden gap-4 border-t border-white/10 pt-6 sm:grid sm:grid-cols-3">
+                  {s.benefits.map((b) => (
+                    <li class="text-sm text-white/75">
+                      <Icon name="check" class="size-5 text-ambar" stroke={2.6} />
+                      <strong class="mt-2 block text-base text-white">{b.title}</strong>
+                      {b.text}
+                    </li>
+                  ))}
+                </ul>
+              )}
+              <span class:list={['mt-auto inline-flex items-center gap-2 pt-7 font-bold', i === 0 ? 'text-ambar' : 'text-verde']}>
+                Ver detalhes
+                <Icon name="seta" class="size-5 transition-transform group-hover:translate-x-1" stroke={2.4} />
+              </span>
             </a>
           </li>
         ))}
@@ -100,37 +177,52 @@ const faqSchema = {
   </section>
 
   <!-- COMO FUNCIONA + FORMULÁRIO -->
-  <section id="como-funciona" class="bg-nevoa py-16 md:py-24">
-    <div class="container-site grid gap-12 lg:grid-cols-2 lg:items-start">
-      <div>
-        <h2 class="text-3xl font-extrabold sm:text-4xl">Do pedido ao dinheiro na conta em 3 passos</h2>
-        <ol class="mt-10 space-y-8">
+  <section id="como-funciona" class="relative bg-nevoa py-20 md:py-28">
+    <div class="container-site grid gap-14 lg:grid-cols-[1fr_1fr] lg:items-start">
+      <div data-revelar>
+        <p class="eyebrow">Como funciona</p>
+        <h2 class="titulo-secao mt-3">Do pedido ao dinheiro na conta em 3 passos</h2>
+        <ol class="relative mt-12 space-y-10 before:absolute before:top-7 before:bottom-7 before:left-7 before:w-0.5 before:bg-gradient-to-b before:from-verde before:to-verde/10">
           {steps.map((st, i) => (
-            <li class="grid grid-cols-[3.5rem_1fr] gap-4">
-              <span class="flex size-14 items-center justify-center rounded-full bg-petroleo font-display text-2xl font-extrabold text-white" aria-hidden="true">{i + 1}</span>
-              <div>
-                <h3 class="text-xl font-bold">{st.title}</h3>
-                <p class="mt-1 text-tinta">{st.text}</p>
+            <li class="relative grid grid-cols-[3.5rem_1fr] gap-5">
+              <span class="relative flex size-14 items-center justify-center rounded-2xl bg-white text-verde shadow-suave ring-1 ring-linha" aria-hidden="true">
+                <Icon name={st.icon} class="size-6" stroke={2.2} />
+                <span class="absolute -top-2 -right-2 flex size-6 items-center justify-center rounded-full bg-petroleo font-display text-xs font-extrabold text-white">{i + 1}</span>
+              </span>
+              <div class="pt-1.5">
+                <h3 class="text-xl font-bold sm:text-2xl">{st.title}</h3>
+                <p class="mt-1.5 text-tinta">{st.text}</p>
               </div>
             </li>
           ))}
         </ol>
+        <div class="mt-12 flex items-start gap-4 rounded-2xl border border-linha bg-white p-5">
+          <span class="flex size-11 shrink-0 items-center justify-center rounded-xl bg-ambar-50 text-ambar-600"><Icon name="cadeado" class="size-5" /></span>
+          <p class="text-sm text-cinza">
+            <strong class="block text-base text-tinta">Nunca pedimos senhas.</strong>
+            Nem do banco, nem do Meu INSS, nem do app FGTS. Seus dados são usados só para a simulação.
+          </p>
+        </div>
       </div>
-      <div id="simulacao" class="scroll-mt-28">
+      <div id="simulacao" class="scroll-mt-28 lg:sticky lg:top-28" data-revelar style="--d:1">
         <SimulationForm id="form-home" />
       </div>
     </div>
   </section>
 
   <!-- POR QUE A RECONTERY -->
-  <section class="py-16 md:py-24">
+  <section class="py-20 md:py-28">
     <div class="container-site">
-      <h2 class="max-w-2xl text-3xl font-extrabold sm:text-4xl">Por que escolher a Recontery</h2>
-      <div class="mt-10 grid gap-x-10 gap-y-8 sm:grid-cols-2">
-        {reasons.map((r) => (
-          <div class="border-l-4 border-verde pl-5">
-            <h3 class="text-xl font-bold">{r.title}</h3>
-            <p class="mt-1">{r.text}</p>
+      <div class="max-w-2xl" data-revelar>
+        <p class="eyebrow">Por que a Recontery</p>
+        <h2 class="titulo-secao mt-3">Crédito sem letras miúdas e sem pressa</h2>
+      </div>
+      <div class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        {reasons.map((r, i) => (
+          <div class="cartao p-7 transition-all duration-300 hover:-translate-y-1 hover:shadow-elevado" data-revelar style={`--d:${i}`}>
+            <span class="flex size-12 items-center justify-center rounded-2xl bg-verde-50 text-verde"><Icon name={r.icon} class="size-6" /></span>
+            <h3 class="mt-6 text-xl font-bold">{r.title}</h3>
+            <p class="mt-2 text-cinza">{r.text}</p>
           </div>
         ))}
       </div>
@@ -138,33 +230,54 @@ const faqSchema = {
   </section>
 
   <!-- SOBRE -->
-  <section id="sobre" class="bg-petroleo py-16 text-white md:py-24">
-    <div class="container-site grid gap-10 lg:grid-cols-[1fr_1fr]">
-      <h2 class="text-3xl font-extrabold text-white sm:text-4xl">Consultoria de crédito que coloca você no centro</h2>
-      <div class="space-y-4 text-lg text-white/85">
-        <p>
-          A Recontery nasceu para tornar o crédito consignado mais simples e honesto. Atuamos como correspondente bancário:
-          buscamos as melhores condições entre instituições financeiras parceiras e acompanhamos você até o dinheiro chegar.
+  <section id="sobre" class="relative isolate overflow-hidden bg-petroleo py-20 text-white md:py-28">
+    <div class="grade-fundo absolute inset-0 -z-10 opacity-70" aria-hidden="true"></div>
+    <div class="absolute -right-32 -bottom-40 -z-10 size-[28rem] rounded-full bg-verde/30 blur-3xl" aria-hidden="true"></div>
+    <div class="container-site grid gap-12 lg:grid-cols-[1fr_1fr] lg:items-center">
+      <div data-revelar>
+        <p class="eyebrow text-ambar">Sobre nós</p>
+        <h2 class="titulo-secao mt-3 text-white">Consultoria de crédito que coloca você no centro</h2>
+        <div class="mt-6 space-y-4 text-lg text-white/80">
+          <p>
+            A Recontery nasceu para tornar o crédito consignado mais simples e honesto. Atuamos como correspondente bancário:
+            buscamos as melhores condições entre instituições financeiras parceiras e acompanhamos você até o dinheiro chegar.
+          </p>
+          <p>
+            E depois dele também. Se surgir uma dúvida sobre o contrato, uma portabilidade que valha a pena ou um novo momento
+            da sua vida financeira, você continua falando com a mesma equipe.
+          </p>
+        </div>
+        <p class="mt-6 inline-flex items-center gap-2 text-white/60">
+          <Icon name="pin" class="size-5" />
+          Sede em {site.address.city}/{site.address.state}, atendimento digital para todo o Brasil.
         </p>
-        <p>
-          E depois dele também. Se surgir uma dúvida sobre o contrato, uma portabilidade que valha a pena ou um novo momento
-          da sua vida financeira, você continua falando com a mesma equipe.
-        </p>
-        <p class="text-white/60">Sede em {site.address.city}/{site.address.state}, com atendimento digital para todo o Brasil.</p>
+      </div>
+      <div class="rounded-3xl border border-white/10 bg-white/5 p-7 backdrop-blur sm:p-9" data-revelar style="--d:1">
+        <p class="font-display text-xl font-bold text-white">Nossos compromissos com você</p>
+        <ul class="mt-6 space-y-5">
+          {compromissos.map((c) => (
+            <li class="flex gap-4">
+              <span class="flex size-8 shrink-0 items-center justify-center rounded-full bg-ambar text-petroleo-900"><Icon name="check" class="size-4" stroke={3} /></span>
+              <span class="pt-0.5 text-lg text-white/90">{c}</span>
+            </li>
+          ))}
+        </ul>
       </div>
     </div>
   </section>
 
   <!-- DEPOIMENTOS (só aparece com depoimentos reais cadastrados em site.ts) -->
   {site.testimonials.length > 0 && (
-    <section class="py-16 md:py-24">
+    <section class="py-20 md:py-28">
       <div class="container-site">
-        <h2 class="text-3xl font-extrabold sm:text-4xl">Quem já contratou conta como foi</h2>
-        <div class="mt-10 grid gap-8 md:grid-cols-3">
-          {site.testimonials.map((t) => (
-            <blockquote class="border-t-4 border-ambar pt-5">
-              <p class="text-lg">“{t.text}”</p>
-              <footer class="mt-4 font-bold text-petroleo">{t.name}<span class="font-normal text-cinza">, {t.city}</span></footer>
+        <p class="eyebrow">Depoimentos</p>
+        <h2 class="titulo-secao mt-3">Quem já contratou conta como foi</h2>
+        <div class="mt-12 grid gap-5 md:grid-cols-3">
+          {site.testimonials.map((t, i) => (
+            <blockquote class="cartao p-7" data-revelar style={`--d:${i}`}>
+              <div class="flex gap-1 text-ambar" aria-hidden="true">{[0, 1, 2, 3, 4].map(() => <Icon name="estrela" class="size-5 fill-current" />)}</div>
+              <p class="mt-4 text-lg">“{t.text}”</p>
+              <footer class="mt-5 font-bold text-petroleo">{t.name}<span class="font-normal text-cinza">, {t.city}</span></footer>
             </blockquote>
           ))}
         </div>
@@ -173,52 +286,84 @@ const faqSchema = {
   )}
 
   <!-- ALERTA CONTRA GOLPES -->
-  <section class="py-16 md:py-20" aria-labelledby="golpe-titulo">
+  <section class="py-20 md:py-24" aria-labelledby="golpe-titulo">
     <div class="container-site">
-      <div class="grid gap-6 rounded-2xl border-2 border-ambar bg-[#fff8ec] p-6 sm:p-10 md:grid-cols-[auto_1fr] md:items-start">
-        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#b86e0b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M12 3l9 16H3L12 3z" /><path d="M12 10v4" /><path d="M12 17.5v.01" />
-        </svg>
-        <div>
-          <h2 id="golpe-titulo" class="text-2xl font-extrabold sm:text-3xl">A Recontery nunca cobra valor antecipado para liberar crédito</h2>
-          <p class="mt-3 max-w-3xl text-lg">
-            Desconfie de quem pede depósito, PIX ou “taxa de liberação”, e nunca informe senhas. Nossos únicos canais oficiais
-            são o WhatsApp <strong>{site.whatsappDisplay}</strong>, o telefone <strong>{site.phone}</strong> e o e-mail
-            <strong>{site.email}</strong>.
-          </p>
+      <div class="relative overflow-hidden rounded-3xl border border-ambar/50 bg-ambar-50 p-7 sm:p-10" data-revelar>
+        <div class="grid gap-6 md:grid-cols-[auto_1fr] md:items-start">
+          <span class="flex size-16 items-center justify-center rounded-2xl bg-ambar text-petroleo-900">
+            <Icon name="alerta" class="size-8" stroke={2.2} />
+          </span>
+          <div>
+            <h2 id="golpe-titulo" class="text-2xl font-extrabold sm:text-3xl">A Recontery nunca cobra valor antecipado para liberar crédito</h2>
+            <p class="mt-3 max-w-3xl text-lg">
+              Desconfie de quem pede depósito, PIX ou “taxa de liberação”, e nunca informe senhas. Nossos únicos canais oficiais são:
+            </p>
+            <ul class="mt-5 flex flex-wrap gap-3">
+              <li class="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 font-bold text-petroleo shadow-suave"><Icon name="conversa" class="size-5 text-verde" />{site.whatsappDisplay}</li>
+              <li class="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 font-bold text-petroleo shadow-suave"><Icon name="telefone" class="size-5 text-verde" />{site.phone}</li>
+              <li class="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 font-bold break-all text-petroleo shadow-suave"><Icon name="email" class="size-5 shrink-0 text-verde" />{site.email}</li>
+            </ul>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
   <!-- FAQ -->
-  <section id="duvidas" class="pb-16 md:pb-24">
-    <div class="container-site grid gap-10 lg:grid-cols-[0.8fr_1.2fr]">
-      <div>
-        <h2 class="text-3xl font-extrabold sm:text-4xl">Dúvidas frequentes</h2>
-        <p class="mt-3 text-lg text-cinza">Não achou sua pergunta? Chame no WhatsApp e respondemos na hora.</p>
+  <section id="duvidas" class="pb-20 md:pb-28">
+    <div class="container-site grid gap-12 lg:grid-cols-[0.8fr_1.2fr]">
+      <div data-revelar class="lg:sticky lg:top-28 lg:self-start">
+        <p class="eyebrow">Dúvidas</p>
+        <h2 class="titulo-secao mt-3">Perguntas frequentes</h2>
+        <p class="mt-4 text-lg text-cinza">Não achou sua pergunta? Chame no WhatsApp e respondemos na hora.</p>
+        <a href={whatsappLink('Olá! Tenho uma dúvida sobre crédito consignado.')} target="_blank" rel="noopener" class="btn-whats mt-7">
+          <Icon name="conversa" class="size-5" />
+          Perguntar no WhatsApp
+        </a>
       </div>
-      <Faq items={generalFaq} />
+      <div data-revelar style="--d:1"><Faq items={generalFaq} /></div>
     </div>
   </section>
 
   <!-- CHAMADA FINAL / CONTATO -->
-  <section id="contato" class="bg-verde py-16 text-white md:py-20">
-    <div class="container-site grid gap-10 lg:grid-cols-[1.2fr_1fr] lg:items-center">
-      <div>
-        <h2 class="text-3xl font-extrabold text-white sm:text-4xl">Descubra quanto você pode receber hoje</h2>
-        <p class="mt-3 text-lg text-white/90">Leva menos de 2 minutos e não tem custo.</p>
-        <div class="mt-8 flex flex-col gap-3 sm:flex-row">
-          <a href={whatsappLink()} target="_blank" rel="noopener" class="btn-acao text-lg">Simular no WhatsApp</a>
-          <a href="#simulacao" class="btn border-2 border-white text-lg text-white hover:bg-white hover:text-verde">Preencher formulário</a>
+  <section id="contato" class="pb-20 md:pb-28">
+    <div class="container-site">
+      <div class="relative isolate overflow-hidden rounded-[2rem] bg-gradient-to-br from-verde to-petroleo px-7 py-14 text-white sm:px-12 md:py-16" data-revelar>
+        <div class="grade-fundo absolute inset-0 -z-10" aria-hidden="true"></div>
+        <div class="grid gap-12 lg:grid-cols-[1.2fr_1fr] lg:items-center">
+          <div>
+            <h2 class="titulo-secao text-white">Descubra quanto você pode receber hoje</h2>
+            <p class="mt-4 text-lg text-white/85">Leva menos de 2 minutos e não tem custo.</p>
+            <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+              <a href={whatsappLink()} target="_blank" rel="noopener" class="btn-acao min-h-14 px-8 text-lg">
+                <Icon name="conversa" class="size-5" />
+                Simular no WhatsApp
+              </a>
+              <a href="#simulacao" class="btn-fantasma min-h-14 px-8 text-lg">Preencher formulário</a>
+            </div>
+          </div>
+          <address class="grid gap-3 not-italic sm:grid-cols-2 lg:grid-cols-1">
+            {[
+              { icon: 'conversa', label: 'WhatsApp', value: site.whatsappDisplay, href: whatsappLink() },
+              { icon: 'telefone', label: 'Telefone', value: site.phone, href: site.phoneHref },
+              { icon: 'email', label: 'E-mail', value: site.email, href: `mailto:${site.email}` },
+              { icon: 'relogio', label: 'Horário', value: site.hours },
+            ].map((c) => (
+              <div class="flex items-center gap-4 rounded-2xl bg-white/10 p-4 backdrop-blur">
+                <span class="flex size-11 shrink-0 items-center justify-center rounded-xl bg-white/15"><Icon name={c.icon} class="size-5" /></span>
+                <span class="min-w-0">
+                  <span class="block text-sm text-white/70">{c.label}</span>
+                  {c.href ? (
+                    <a href={c.href} target={c.href.startsWith('http') ? '_blank' : undefined} rel="noopener" class="block font-bold break-all text-white hover:underline">{c.value}</a>
+                  ) : (
+                    <span class="block font-bold text-white">{c.value}</span>
+                  )}
+                </span>
+              </div>
+            ))}
+          </address>
         </div>
       </div>
-      <address class="space-y-2 text-lg not-italic text-white/90">
-        <p><strong class="text-white">WhatsApp:</strong> {site.whatsappDisplay}</p>
-        <p><strong class="text-white">Telefone:</strong> {site.phone}</p>
-        <p><strong class="text-white">E-mail:</strong> {site.email}</p>
-        <p><strong class="text-white">Horário:</strong> {site.hours}</p>
-      </address>
     </div>
   </section>
 </Base>
