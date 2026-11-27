@@ -21,8 +21,9 @@ const ogImage = new URL('/og.png', Astro.site);
 const orgSchema = {
   '@context': 'https://schema.org',
   '@type': 'FinancialService',
-  name: site.name,
+  name: site.tradeName,
   legalName: site.legalName,
+  taxID: site.cnpj,
   description: site.description,
   url: Astro.site?.toString(),
   logo: new URL('/brand/logo-recontery.png', Astro.site).toString(),
@@ -30,7 +31,7 @@ const orgSchema = {
   email: site.email,
   address: {
     '@type': 'PostalAddress',
-    streetAddress: site.address.street,
+    streetAddress: `${site.address.street}, ${site.address.district}`,
     addressLocality: site.address.city,
     addressRegion: site.address.state,
     postalCode: site.address.zip,

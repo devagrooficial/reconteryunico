@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
-import { site } from '../config/site';
+import { site, fullAddress } from '../config/site';
 ---
 
 <Base title="Termos de Uso" description="Condições de uso do site da Recontery.">
@@ -11,7 +11,7 @@ import { site } from '../config/site';
       <p class="rounded-2xl border border-dourado/40 bg-dourado-50 px-5 py-4 text-sm">Modelo inicial. Revise com a assessoria jurídica da Recontery antes da publicação definitiva.</p>
 
       <h2>1. Sobre o site</h2>
-      <p>Este site é mantido por {site.legalName}, CNPJ {site.cnpj}, correspondente bancário nos termos da Resolução CMN nº 4.935/2021.</p>
+      <p>Este site é mantido por {site.legalName} ({site.tradeName}), inscrita no CNPJ sob o nº {site.cnpj}, com sede na {fullAddress()}, correspondente bancário nos termos da Resolução CMN nº 4.935/2021.</p>
 
       <h2>2. Natureza do serviço</h2>
       <p>A Recontery não é instituição financeira. Intermediamos propostas de crédito para bancos parceiros. A aprovação, as taxas e os prazos são definidos exclusivamente pela instituição financeira, após análise de crédito.</p>
@@ -26,7 +26,7 @@ import { site } from '../config/site';
       <p>Você se compromete a informar dados verdadeiros e a não usar o site para fins ilícitos.</p>
 
       <h2>6. Contato</h2>
-      <p>Dúvidas sobre estes termos: <a href={`mailto:${site.email}`} class="underline">{site.email}</a>.</p>
+      <p>Dúvidas sobre estes termos: <a href={`mailto:${site.email}`} class="underline">{site.email}</a>, ou por correspondência para {site.legalName}, {fullAddress()}.</p>
     </article>
   </section>
 </Base>

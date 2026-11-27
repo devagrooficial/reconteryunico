@@ -5,8 +5,9 @@
 
 export const site = {
   name: 'Recontery',
-  legalName: '[PREENCHER] Recontery Ltda',
-  cnpj: '00.000.000/0001-00', // [PREENCHER]
+  tradeName: 'Recontery Finance',
+  legalName: 'Recontery Soluções Financeiras LTDA',
+  cnpj: '69.202.194/0001-04',
   slogan: 'Crédito consignado com clareza, do primeiro contato à última parcela.',
   description:
     'Correspondente bancário especializado em crédito consignado para servidores públicos, aposentados e pensionistas do INSS, BPC/LOAS e antecipação do saque-aniversário FGTS. Simulação gratuita.',
@@ -20,16 +21,11 @@ export const site = {
   hrEmail: 'rh@recontery.com.br', // [PREENCHER]
 
   address: {
-    street: '[PREENCHER] Rua, número, sala',
-    district: '[PREENCHER] Bairro',
-    city: 'Cuiabá', // [PREENCHER]
-    state: 'MT', // [PREENCHER]
-    zip: '00000-000', // [PREENCHER]
-  },
-
-  dpo: {
-    name: '[PREENCHER] Nome do encarregado',
-    email: 'contato@recontery.com.br',
+    street: 'Avenida Isaac Póvoas, 586',
+    district: 'Centro-Norte',
+    city: 'Cuiabá',
+    state: 'MT',
+    zip: '78005-340',
   },
 
   hours: 'Segunda a sexta, das 8h às 18h',
@@ -54,6 +50,12 @@ export const site = {
   // Depoimentos REAIS e autorizados. Lista vazia = seção oculta.
   testimonials: [] as { name: string; city: string; text: string }[],
 };
+
+// Ex.: "Avenida Isaac Póvoas, 586, Centro-Norte, Cuiabá/MT, CEP 78005-340"
+export function fullAddress() {
+  const a = site.address;
+  return `${a.street}, ${a.district}, ${a.city}/${a.state}, CEP ${a.zip}`;
+}
 
 export function whatsappLink(message = 'Olá! Quero fazer uma simulação de crédito com a Recontery.') {
   return `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(message)}`;

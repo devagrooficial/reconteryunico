@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
-import { site } from '../config/site';
+import { site, fullAddress } from '../config/site';
 ---
 
 <Base title="Política de Privacidade" description="Como a Recontery coleta, usa e protege seus dados pessoais, conforme a LGPD.">
@@ -11,7 +11,7 @@ import { site } from '../config/site';
       <p class="rounded-2xl border border-dourado/40 bg-dourado-50 px-5 py-4 text-sm">Modelo inicial. Revise com a assessoria jurídica da Recontery antes da publicação definitiva.</p>
 
       <h2>1. Quem somos</h2>
-      <p>{site.legalName}, CNPJ {site.cnpj}, é a controladora dos dados pessoais tratados neste site.</p>
+      <p>{site.legalName} ({site.tradeName}), inscrita no CNPJ sob o nº {site.cnpj}, com sede na {fullAddress()}, é a controladora dos dados pessoais tratados neste site.</p>
 
       <h2>2. Quais dados coletamos</h2>
       <ul>
@@ -36,8 +36,8 @@ import { site } from '../config/site';
       <h2>6. Seus direitos</h2>
       <p>Você pode pedir acesso, correção, anonimização, portabilidade ou exclusão dos seus dados, e revogar consentimentos, a qualquer momento.</p>
 
-      <h2>7. Encarregado de dados (DPO)</h2>
-      <p>{site.dpo.name}, e-mail <a href={`mailto:${site.dpo.email}`} class="underline">{site.dpo.email}</a>.</p>
+      <h2>7. Como falar sobre seus dados</h2>
+      <p>Para exercer seus direitos ou tirar dúvidas sobre esta política, escreva para <a href={`mailto:${site.email}`} class="underline">{site.email}</a> ou envie correspondência para {fullAddress()}.</p>
 
       <h2>8. Segurança</h2>
       <p>Adotamos medidas técnicas e administrativas para proteger seus dados. Nunca pedimos senhas de banco, do gov.br ou do Meu INSS.</p>

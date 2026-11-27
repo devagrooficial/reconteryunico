@@ -1,11 +1,10 @@
 ---
 import Logo from './Logo.astro';
 import Icon from './Icon.astro';
-import { site, whatsappLink } from '../config/site';
+import { site, whatsappLink, fullAddress } from '../config/site';
 import { services } from '../data/services';
 
 const year = new Date().getFullYear();
-const { address: a } = site;
 const socials = [
   { href: site.social.instagram, label: 'Instagram' },
   { href: site.social.facebook, label: 'Facebook' },
@@ -59,10 +58,10 @@ const socials = [
 
   <div class="border-t border-white/10">
     <div class="container-site space-y-3 py-8 text-sm text-white/55">
-      <p>
-        {site.legalName}, CNPJ {site.cnpj}. {a.street}, {a.district}, {a.city}/{a.state}, CEP {a.zip}.
-        Encarregado de dados (DPO): {site.dpo.name}, <a href={`mailto:${site.dpo.email}`} class="underline hover:text-white">{site.dpo.email}</a>.
-      </p>
+      <div class="space-y-1">
+        <p><strong class="font-bold text-white/85">{site.tradeName}</strong> · {site.legalName} · CNPJ {site.cnpj}</p>
+        <p>{fullAddress()}</p>
+      </div>
       <p>
         A Recontery atua como correspondente bancário nos termos da Resolução CMN nº 4.935/2021, intermediando propostas de
         crédito para instituições financeiras parceiras. Não somos instituição financeira e não realizamos empréstimos
