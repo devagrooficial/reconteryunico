@@ -13,18 +13,18 @@ const socials = [
 ].filter((s) => s.href);
 ---
 
-<footer class="bg-petroleo-950 text-white/75">
+<footer class="bg-marinho-950 text-white/75">
   <div class="container-site grid gap-12 py-16 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1.2fr]">
     <div>
       <Logo light class="h-12" />
       <p class="mt-5 max-w-xs text-white/70">{site.slogan}</p>
       <p class="mt-6 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-2 text-sm text-white/80">
-        <Icon name="escudo" class="size-4 text-ambar" />
+        <Icon name="escudo" class="size-4 text-dourado" />
         Correspondente bancário
       </p>
       {socials.length > 0 && (
         <ul class="mt-6 flex gap-4">
-          {socials.map((s) => <li><a href={s.href} target="_blank" rel="noopener" class="underline hover:text-ambar">{s.label}</a></li>)}
+          {socials.map((s) => <li><a href={s.href} target="_blank" rel="noopener" class="underline hover:text-dourado">{s.label}</a></li>)}
         </ul>
       )}
     </div>
@@ -32,27 +32,27 @@ const socials = [
     <div>
       <p class="font-display text-lg font-bold text-white">Serviços</p>
       <ul class="mt-4 space-y-2.5">
-        {services.map((s) => <li><a href={`/${s.slug}`} class="transition-colors hover:text-ambar">{s.short}</a></li>)}
+        {services.map((s) => <li><a href={`/${s.slug}`} class="transition-colors hover:text-dourado">{s.short}</a></li>)}
       </ul>
     </div>
 
     <div>
       <p class="font-display text-lg font-bold text-white">Institucional</p>
       <ul class="mt-4 space-y-2.5">
-        <li><a href="/#sobre" class="transition-colors hover:text-ambar">Sobre a Recontery</a></li>
-        <li><a href="/trabalhe-conosco" class="transition-colors hover:text-ambar">Trabalhe conosco</a></li>
-        <li><a href="/privacidade" class="transition-colors hover:text-ambar">Política de Privacidade</a></li>
-        <li><a href="/termos-de-uso" class="transition-colors hover:text-ambar">Termos de Uso</a></li>
+        <li><a href="/#sobre" class="transition-colors hover:text-dourado">Sobre a Recontery</a></li>
+        <li><a href="/trabalhe-conosco" class="transition-colors hover:text-dourado">Trabalhe conosco</a></li>
+        <li><a href="/privacidade" class="transition-colors hover:text-dourado">Política de Privacidade</a></li>
+        <li><a href="/termos-de-uso" class="transition-colors hover:text-dourado">Termos de Uso</a></li>
       </ul>
     </div>
 
     <div>
       <p class="font-display text-lg font-bold text-white">Atendimento</p>
       <ul class="mt-4 space-y-3">
-        <li><a href={whatsappLink()} target="_blank" rel="noopener" class="flex items-center gap-3 transition-colors hover:text-ambar"><Icon name="conversa" class="size-5 shrink-0 text-verde-100" />{site.whatsappDisplay}</a></li>
-        <li><a href={site.phoneHref} class="flex items-center gap-3 transition-colors hover:text-ambar"><Icon name="telefone" class="size-5 shrink-0 text-verde-100" />{site.phone}</a></li>
-        <li><a href={`mailto:${site.email}`} class="flex items-center gap-3 break-all transition-colors hover:text-ambar"><Icon name="email" class="size-5 shrink-0 text-verde-100" />{site.email}</a></li>
-        <li class="flex items-center gap-3 text-white/60"><Icon name="relogio" class="size-5 shrink-0 text-verde-100" />{site.hours}</li>
+        <li><a href={whatsappLink()} target="_blank" rel="noopener" class="flex items-center gap-3 transition-colors hover:text-dourado"><Icon name="conversa" class="size-5 shrink-0 text-dourado-300" />{site.whatsappDisplay}</a></li>
+        <li><a href={site.phoneHref} class="flex items-center gap-3 transition-colors hover:text-dourado"><Icon name="telefone" class="size-5 shrink-0 text-dourado-300" />{site.phone}</a></li>
+        <li><a href={`mailto:${site.email}`} class="flex items-center gap-3 break-all transition-colors hover:text-dourado"><Icon name="email" class="size-5 shrink-0 text-dourado-300" />{site.email}</a></li>
+        <li class="flex items-center gap-3 text-white/60"><Icon name="relogio" class="size-5 shrink-0 text-dourado-300" />{site.hours}</li>
       </ul>
     </div>
   </div>

@@ -36,9 +36,9 @@ const breadcrumbSchema = {
 ---
 
 <Base title={s.seoTitle} description={s.seoDescription} schema={[faqSchema, breadcrumbSchema]}>
-  <section class="relative isolate overflow-hidden bg-petroleo text-white">
+  <section class="relative isolate overflow-hidden bg-marinho text-white">
     <div class="grade-fundo absolute inset-0 -z-10" aria-hidden="true"></div>
-    <div class="absolute -top-40 -right-40 -z-10 size-[34rem] rounded-full bg-verde/40 blur-3xl" aria-hidden="true"></div>
+    <div class="absolute -top-40 -right-40 -z-10 size-[34rem] rounded-full bg-azul/50 blur-3xl" aria-hidden="true"></div>
 
     <div class="container-site grid gap-12 pt-10 pb-16 md:pt-14 md:pb-24 lg:grid-cols-[1.1fr_0.9fr] lg:items-start">
       <div class="animate-subir lg:pt-6">
@@ -47,13 +47,13 @@ const breadcrumbSchema = {
           <span aria-hidden="true">/</span>
           <span class="text-white/90" aria-current="page">{s.short}</span>
         </nav>
-        <span class="mt-8 flex size-16 items-center justify-center rounded-2xl bg-white/10 text-ambar ring-1 ring-white/15">
+        <span class="mt-8 flex size-16 items-center justify-center rounded-2xl bg-white/10 text-dourado ring-1 ring-white/15">
           <Icon name={s.icon} class="size-8" />
         </span>
         <h1 class="mt-6 text-4xl font-extrabold text-white sm:text-5xl lg:text-[3.4rem]">{s.headline}</h1>
         <p class="mt-6 max-w-xl text-lg text-white/80 sm:text-xl">{s.intro}</p>
         <div class="mt-8 flex max-w-xl items-start gap-3 rounded-2xl border border-white/10 bg-white/5 p-4 backdrop-blur">
-          <Icon name="usuario" class="mt-0.5 size-5 shrink-0 text-ambar" />
+          <Icon name="usuario" class="mt-0.5 size-5 shrink-0 text-dourado" />
           <p class="text-white/85"><strong class="text-white">Para quem é:</strong> {s.audience}</p>
         </div>
       </div>
@@ -72,7 +72,7 @@ const breadcrumbSchema = {
       <div class="mt-12 grid gap-5 md:grid-cols-3">
         {s.benefits.map((b, i) => (
           <div class="cartao p-7 transition-all duration-300 hover:-translate-y-1 hover:shadow-elevado" data-revelar style={`--d:${i}`}>
-            <span class="flex size-12 items-center justify-center rounded-2xl bg-verde-50 text-verde"><Icon name={benefitIcons[i] ?? 'check'} class="size-6" /></span>
+            <span class="flex size-12 items-center justify-center rounded-2xl bg-dourado-50 text-dourado-700"><Icon name={benefitIcons[i] ?? 'check'} class="size-6" /></span>
             <h3 class="mt-6 text-xl font-bold">{b.title}</h3>
             <p class="mt-2 text-cinza">{b.text}</p>
           </div>
@@ -90,7 +90,7 @@ const breadcrumbSchema = {
       <ol class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
         {passos.map((p, i) => (
           <li class="relative rounded-3xl bg-white p-6 ring-1 ring-linha" data-revelar style={`--d:${i}`}>
-            <span class="font-display text-5xl font-extrabold text-verde/20" aria-hidden="true">0{i + 1}</span>
+            <span class="font-display text-5xl font-extrabold text-dourado/40" aria-hidden="true">0{i + 1}</span>
             <h3 class="mt-2 text-xl font-bold">{p.title}</h3>
             <p class="mt-1.5 text-cinza">{p.text}</p>
           </li>
@@ -102,13 +102,13 @@ const breadcrumbSchema = {
   <section class="py-20 md:py-24">
     <div class="container-site grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:items-start">
       <div class="cartao p-7 sm:p-9 lg:sticky lg:top-28" data-revelar>
-        <span class="flex size-12 items-center justify-center rounded-2xl bg-ambar-50 text-ambar-600"><Icon name="documento" class="size-6" /></span>
+        <span class="flex size-12 items-center justify-center rounded-2xl bg-dourado-50 text-dourado-600"><Icon name="documento" class="size-6" /></span>
         <h2 class="mt-6 text-2xl font-extrabold sm:text-3xl">Documentos para separar</h2>
         <p class="mt-2 text-cinza">Você envia tudo por foto, pelo WhatsApp.</p>
         <ul class="mt-6 space-y-3">
           {s.documents.map((d) => (
             <li class="flex gap-3">
-              <span class="mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-full bg-verde text-white"><Icon name="check" class="size-3.5" stroke={3} /></span>
+              <span class="mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-full bg-dourado text-marinho-950"><Icon name="check" class="size-3.5" stroke={3} /></span>
               <span>{d}</span>
             </li>
           ))}
@@ -132,11 +132,11 @@ const breadcrumbSchema = {
       <ul class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {others.map((o, i) => (
           <li data-revelar style={`--d:${i}`}>
-            <a href={`/${o.slug}`} class="group flex h-full flex-col rounded-3xl border border-linha bg-white p-6 transition-all hover:-translate-y-1 hover:border-verde/40 hover:shadow-elevado">
-              <span class="flex size-11 items-center justify-center rounded-xl bg-verde-50 text-verde"><Icon name={o.icon} class="size-5" /></span>
-              <span class="mt-4 font-display text-lg font-bold text-petroleo">{o.short}</span>
+            <a href={`/${o.slug}`} class="group flex h-full flex-col rounded-3xl border border-linha bg-white p-6 transition-all hover:-translate-y-1 hover:border-dourado/60 hover:shadow-elevado">
+              <span class="flex size-11 items-center justify-center rounded-xl bg-dourado-50 text-dourado-700"><Icon name={o.icon} class="size-5" /></span>
+              <span class="mt-4 font-display text-lg font-bold text-marinho">{o.short}</span>
               <span class="mt-1 text-sm text-cinza">{o.summary}</span>
-              <span class="mt-auto inline-flex items-center gap-1.5 pt-4 text-sm font-bold text-verde">
+              <span class="mt-auto inline-flex items-center gap-1.5 pt-4 text-sm font-bold text-dourado-700">
                 Ver detalhes <Icon name="seta" class="size-4 transition-transform group-hover:translate-x-1" stroke={2.4} />
               </span>
             </a>

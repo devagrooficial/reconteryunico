@@ -42,19 +42,19 @@ const faqSchema = {
 
 <Base schema={[faqSchema]}>
   <!-- HERO -->
-  <section class="relative isolate overflow-hidden bg-petroleo text-white">
+  <section class="relative isolate overflow-hidden bg-marinho text-white">
     <div class="grade-fundo absolute inset-0 -z-10" aria-hidden="true"></div>
-    <div class="absolute -top-40 -right-40 -z-10 size-[36rem] rounded-full bg-verde/40 blur-3xl" aria-hidden="true"></div>
-    <div class="absolute -bottom-56 -left-32 -z-10 size-[30rem] rounded-full bg-ambar/15 blur-3xl" aria-hidden="true"></div>
+    <div class="absolute -top-40 -right-40 -z-10 size-[36rem] rounded-full bg-azul/50 blur-3xl" aria-hidden="true"></div>
+    <div class="absolute -bottom-56 -left-32 -z-10 size-[30rem] rounded-full bg-dourado/15 blur-3xl" aria-hidden="true"></div>
 
     <div class="container-site grid items-center gap-14 pt-14 pb-20 md:pt-20 md:pb-28 lg:grid-cols-[1.1fr_0.9fr]">
       <div class="animate-subir">
         <p class="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 py-1.5 pr-4 pl-1.5 text-sm text-white/85 backdrop-blur">
-          <span class="rounded-full bg-ambar px-2.5 py-0.5 font-bold whitespace-nowrap text-petroleo-900">Correspondente bancário</span>
+          <span class="rounded-full bg-dourado px-2.5 py-0.5 font-bold whitespace-nowrap text-marinho-900">Correspondente bancário</span>
           <span class="whitespace-nowrap">Consignado e FGTS</span>
         </p>
         <h1 class="mt-6 text-[2.6rem] font-extrabold text-white sm:text-6xl lg:text-[4.1rem]">
-          Crédito consignado com <span class="relative whitespace-nowrap text-ambar">clareza<svg class="absolute -bottom-2 left-0 w-full" viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true"><path d="M2 9c40-6 120-8 196-3" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" /></svg></span>, do primeiro contato à última parcela.
+          Crédito consignado com <span class="relative whitespace-nowrap text-dourado">clareza<svg class="absolute -bottom-2 left-0 w-full" viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true"><path d="M2 9c40-6 120-8 196-3" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" /></svg></span>, do primeiro contato à última parcela.
         </h1>
         <p class="mt-7 max-w-xl text-lg text-white/80 sm:text-xl">
           Comparamos as condições de vários bancos e mostramos parcela, prazo e valor líquido antes de você decidir.
@@ -72,7 +72,7 @@ const faqSchema = {
         <ul class="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-white/75">
           {garantias.map((g) => (
             <li class="flex items-center gap-2">
-              <span class="flex size-5 items-center justify-center rounded-full bg-verde text-white"><Icon name="check" class="size-3.5" stroke={3} /></span>
+              <span class="flex size-5 items-center justify-center rounded-full bg-dourado text-marinho-950"><Icon name="check" class="size-3.5" stroke={3} /></span>
               {g}
             </li>
           ))}
@@ -88,15 +88,15 @@ const faqSchema = {
   <section aria-labelledby="perfil-titulo" class="relative z-10 -mt-10 md:-mt-12">
     <div class="container-site">
       <div class="cartao p-5 sm:p-6" data-revelar>
-        <p id="perfil-titulo" class="px-1 font-display text-lg font-bold text-petroleo">Qual é o seu perfil?</p>
+        <p id="perfil-titulo" class="px-1 font-display text-lg font-bold text-marinho">Qual é o seu perfil?</p>
         <ul class="mt-4 grid gap-2 sm:grid-cols-2 lg:grid-cols-5">
           {services.map((s) => (
             <li>
-              <a href={`/${s.slug}`} class="group flex h-full items-center gap-3 rounded-2xl border border-linha p-3 transition-all hover:-translate-y-0.5 hover:border-verde hover:bg-verde-50">
-                <span class="flex size-10 shrink-0 items-center justify-center rounded-xl bg-verde-50 text-verde transition-colors group-hover:bg-verde group-hover:text-white">
+              <a href={`/${s.slug}`} class="group flex h-full items-center gap-3 rounded-2xl border border-linha p-3 transition-all hover:-translate-y-0.5 hover:border-dourado hover:bg-dourado-50">
+                <span class="flex size-10 shrink-0 items-center justify-center rounded-xl bg-dourado-50 text-dourado-700 transition-colors group-hover:bg-marinho group-hover:text-dourado">
                   <Icon name={s.icon} class="size-5" />
                 </span>
-                <span class="font-bold leading-tight text-petroleo">{s.short}</span>
+                <span class="font-bold leading-tight text-marinho">{s.short}</span>
               </a>
             </li>
           ))}
@@ -112,9 +112,9 @@ const faqSchema = {
         {stats.length > 0 && (
           <dl class="grid grid-cols-2 gap-6 md:grid-cols-4">
             {stats.map((s) => (
-              <div class="border-l-2 border-verde pl-4">
+              <div class="border-l-2 border-dourado pl-4">
                 <dt class="sr-only">{s.label}</dt>
-                <dd class="font-display text-3xl font-extrabold text-petroleo sm:text-4xl">{s.value}</dd>
+                <dd class="font-display text-3xl font-extrabold text-marinho sm:text-4xl">{s.value}</dd>
                 <dd class="text-cinza">{s.label}</dd>
               </div>
             ))}
@@ -145,10 +145,10 @@ const faqSchema = {
               href={`/${s.slug}`}
               class:list={[
                 'group relative flex h-full flex-col overflow-hidden rounded-3xl border p-7 transition-all duration-300 hover:-translate-y-1 hover:shadow-elevado',
-                i === 0 ? 'border-petroleo bg-petroleo text-white' : 'border-linha bg-white hover:border-verde/40',
+                i === 0 ? 'border-marinho bg-marinho text-white' : 'border-linha bg-white hover:border-dourado/60',
               ]}
             >
-              <span class:list={['flex size-14 items-center justify-center rounded-2xl', i === 0 ? 'bg-white/10 text-ambar' : 'bg-verde-50 text-verde']}>
+              <span class:list={['flex size-14 items-center justify-center rounded-2xl', i === 0 ? 'bg-white/10 text-dourado' : 'bg-dourado-50 text-dourado-700']}>
                 <Icon name={s.icon} class="size-7" />
               </span>
               <h3 class:list={['mt-6 text-2xl font-bold', i === 0 && 'text-white']}>{s.name}</h3>
@@ -158,14 +158,14 @@ const faqSchema = {
                 <ul class="mt-6 hidden gap-4 border-t border-white/10 pt-6 sm:grid sm:grid-cols-3">
                   {s.benefits.map((b) => (
                     <li class="text-sm text-white/75">
-                      <Icon name="check" class="size-5 text-ambar" stroke={2.6} />
+                      <Icon name="check" class="size-5 text-dourado" stroke={2.6} />
                       <strong class="mt-2 block text-base text-white">{b.title}</strong>
                       {b.text}
                     </li>
                   ))}
                 </ul>
               )}
-              <span class:list={['mt-auto inline-flex items-center gap-2 pt-7 font-bold', i === 0 ? 'text-ambar' : 'text-verde']}>
+              <span class:list={['mt-auto inline-flex items-center gap-2 pt-7 font-bold', i === 0 ? 'text-dourado' : 'text-dourado-700']}>
                 Ver detalhes
                 <Icon name="seta" class="size-5 transition-transform group-hover:translate-x-1" stroke={2.4} />
               </span>
@@ -182,12 +182,12 @@ const faqSchema = {
       <div data-revelar>
         <p class="eyebrow">Como funciona</p>
         <h2 class="titulo-secao mt-3">Do pedido ao dinheiro na conta em 3 passos</h2>
-        <ol class="relative mt-12 space-y-10 before:absolute before:top-7 before:bottom-7 before:left-7 before:w-0.5 before:bg-gradient-to-b before:from-verde before:to-verde/10">
+        <ol class="relative mt-12 space-y-10 before:absolute before:top-7 before:bottom-7 before:left-7 before:w-0.5 before:bg-gradient-to-b before:from-dourado before:to-dourado/10">
           {steps.map((st, i) => (
             <li class="relative grid grid-cols-[3.5rem_1fr] gap-5">
-              <span class="relative flex size-14 items-center justify-center rounded-2xl bg-white text-verde shadow-suave ring-1 ring-linha" aria-hidden="true">
+              <span class="relative flex size-14 items-center justify-center rounded-2xl bg-white text-dourado-700 shadow-suave ring-1 ring-linha" aria-hidden="true">
                 <Icon name={st.icon} class="size-6" stroke={2.2} />
-                <span class="absolute -top-2 -right-2 flex size-6 items-center justify-center rounded-full bg-petroleo font-display text-xs font-extrabold text-white">{i + 1}</span>
+                <span class="absolute -top-2 -right-2 flex size-6 items-center justify-center rounded-full bg-marinho font-display text-xs font-extrabold text-white">{i + 1}</span>
               </span>
               <div class="pt-1.5">
                 <h3 class="text-xl font-bold sm:text-2xl">{st.title}</h3>
@@ -197,7 +197,7 @@ const faqSchema = {
           ))}
         </ol>
         <div class="mt-12 flex items-start gap-4 rounded-2xl border border-linha bg-white p-5">
-          <span class="flex size-11 shrink-0 items-center justify-center rounded-xl bg-ambar-50 text-ambar-600"><Icon name="cadeado" class="size-5" /></span>
+          <span class="flex size-11 shrink-0 items-center justify-center rounded-xl bg-dourado-50 text-dourado-600"><Icon name="cadeado" class="size-5" /></span>
           <p class="text-sm text-cinza">
             <strong class="block text-base text-tinta">Nunca pedimos senhas.</strong>
             Nem do banco, nem do Meu INSS, nem do app FGTS. Seus dados são usados só para a simulação.
@@ -220,7 +220,7 @@ const faqSchema = {
       <div class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
         {reasons.map((r, i) => (
           <div class="cartao p-7 transition-all duration-300 hover:-translate-y-1 hover:shadow-elevado" data-revelar style={`--d:${i}`}>
-            <span class="flex size-12 items-center justify-center rounded-2xl bg-verde-50 text-verde"><Icon name={r.icon} class="size-6" /></span>
+            <span class="flex size-12 items-center justify-center rounded-2xl bg-dourado-50 text-dourado-700"><Icon name={r.icon} class="size-6" /></span>
             <h3 class="mt-6 text-xl font-bold">{r.title}</h3>
             <p class="mt-2 text-cinza">{r.text}</p>
           </div>
@@ -230,12 +230,12 @@ const faqSchema = {
   </section>
 
   <!-- SOBRE -->
-  <section id="sobre" class="relative isolate overflow-hidden bg-petroleo py-20 text-white md:py-28">
+  <section id="sobre" class="relative isolate overflow-hidden bg-marinho py-20 text-white md:py-28">
     <div class="grade-fundo absolute inset-0 -z-10 opacity-70" aria-hidden="true"></div>
-    <div class="absolute -right-32 -bottom-40 -z-10 size-[28rem] rounded-full bg-verde/30 blur-3xl" aria-hidden="true"></div>
+    <div class="absolute -right-32 -bottom-40 -z-10 size-[28rem] rounded-full bg-azul/40 blur-3xl" aria-hidden="true"></div>
     <div class="container-site grid gap-12 lg:grid-cols-[1fr_1fr] lg:items-center">
       <div data-revelar>
-        <p class="eyebrow text-ambar">Sobre nós</p>
+        <p class="eyebrow text-dourado">Sobre nós</p>
         <h2 class="titulo-secao mt-3 text-white">Consultoria de crédito que coloca você no centro</h2>
         <div class="mt-6 space-y-4 text-lg text-white/80">
           <p>
@@ -257,7 +257,7 @@ const faqSchema = {
         <ul class="mt-6 space-y-5">
           {compromissos.map((c) => (
             <li class="flex gap-4">
-              <span class="flex size-8 shrink-0 items-center justify-center rounded-full bg-ambar text-petroleo-900"><Icon name="check" class="size-4" stroke={3} /></span>
+              <span class="flex size-8 shrink-0 items-center justify-center rounded-full bg-dourado text-marinho-900"><Icon name="check" class="size-4" stroke={3} /></span>
               <span class="pt-0.5 text-lg text-white/90">{c}</span>
             </li>
           ))}
@@ -275,9 +275,9 @@ const faqSchema = {
         <div class="mt-12 grid gap-5 md:grid-cols-3">
           {site.testimonials.map((t, i) => (
             <blockquote class="cartao p-7" data-revelar style={`--d:${i}`}>
-              <div class="flex gap-1 text-ambar" aria-hidden="true">{[0, 1, 2, 3, 4].map(() => <Icon name="estrela" class="size-5 fill-current" />)}</div>
+              <div class="flex gap-1 text-dourado" aria-hidden="true">{[0, 1, 2, 3, 4].map(() => <Icon name="estrela" class="size-5 fill-current" />)}</div>
               <p class="mt-4 text-lg">“{t.text}”</p>
-              <footer class="mt-5 font-bold text-petroleo">{t.name}<span class="font-normal text-cinza">, {t.city}</span></footer>
+              <footer class="mt-5 font-bold text-marinho">{t.name}<span class="font-normal text-cinza">, {t.city}</span></footer>
             </blockquote>
           ))}
         </div>
@@ -288,9 +288,9 @@ const faqSchema = {
   <!-- ALERTA CONTRA GOLPES -->
   <section class="py-20 md:py-24" aria-labelledby="golpe-titulo">
     <div class="container-site">
-      <div class="relative overflow-hidden rounded-3xl border border-ambar/50 bg-ambar-50 p-7 sm:p-10" data-revelar>
+      <div class="relative overflow-hidden rounded-3xl border border-dourado/50 bg-dourado-50 p-7 sm:p-10" data-revelar>
         <div class="grid gap-6 md:grid-cols-[auto_1fr] md:items-start">
-          <span class="flex size-16 items-center justify-center rounded-2xl bg-ambar text-petroleo-900">
+          <span class="flex size-16 items-center justify-center rounded-2xl bg-dourado text-marinho-900">
             <Icon name="alerta" class="size-8" stroke={2.2} />
           </span>
           <div>
@@ -299,9 +299,9 @@ const faqSchema = {
               Desconfie de quem pede depósito, PIX ou “taxa de liberação”, e nunca informe senhas. Nossos únicos canais oficiais são:
             </p>
             <ul class="mt-5 flex flex-wrap gap-3">
-              <li class="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 font-bold text-petroleo shadow-suave"><Icon name="conversa" class="size-5 text-verde" />{site.whatsappDisplay}</li>
-              <li class="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 font-bold text-petroleo shadow-suave"><Icon name="telefone" class="size-5 text-verde" />{site.phone}</li>
-              <li class="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 font-bold break-all text-petroleo shadow-suave"><Icon name="email" class="size-5 shrink-0 text-verde" />{site.email}</li>
+              <li class="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 font-bold text-marinho shadow-suave"><Icon name="conversa" class="size-5 text-dourado-700" />{site.whatsappDisplay}</li>
+              <li class="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 font-bold text-marinho shadow-suave"><Icon name="telefone" class="size-5 text-dourado-700" />{site.phone}</li>
+              <li class="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 font-bold break-all text-marinho shadow-suave"><Icon name="email" class="size-5 shrink-0 text-dourado-700" />{site.email}</li>
             </ul>
           </div>
         </div>
@@ -328,7 +328,7 @@ const faqSchema = {
   <!-- CHAMADA FINAL / CONTATO -->
   <section id="contato" class="pb-20 md:pb-28">
     <div class="container-site">
-      <div class="relative isolate overflow-hidden rounded-[2rem] bg-gradient-to-br from-verde to-petroleo px-7 py-14 text-white sm:px-12 md:py-16" data-revelar>
+      <div class="relative isolate overflow-hidden rounded-[2rem] bg-gradient-to-br from-marinho-700 to-marinho-950 px-7 py-14 text-white sm:px-12 md:py-16" data-revelar>
         <div class="grade-fundo absolute inset-0 -z-10" aria-hidden="true"></div>
         <div class="grid gap-12 lg:grid-cols-[1.2fr_1fr] lg:items-center">
           <div>

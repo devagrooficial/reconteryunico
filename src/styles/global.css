@@ -1,27 +1,30 @@
 @import 'tailwindcss';
 
 @theme {
-  --color-petroleo: #0f3d4c;
-  --color-petroleo-700: #164e60;
-  --color-petroleo-900: #0a2c37;
-  --color-petroleo-950: #061e26;
-  --color-verde: #14866d;
-  --color-verde-700: #0f6d58;
-  --color-verde-50: #e8f4f0;
-  --color-verde-100: #cfe9e1;
-  --color-ambar: #f2a541;
-  --color-ambar-600: #d98a1f;
-  --color-ambar-50: #fff6e8;
-  --color-nevoa: #f4f7f6;
-  --color-tinta: #1b2a2f;
-  --color-cinza: #56666b;
-  --color-linha: #dde5e3;
+  /* Paleta da marca Recontery Finance: azul-marinho + dourado */
+  --color-marinho: #0e1f33;
+  --color-marinho-700: #1a3352;
+  --color-marinho-900: #0a1727;
+  --color-marinho-950: #060f1c;
+  --color-azul: #2f5f94; /* só para brilhos de fundo */
+  --color-dourado-50: #fbf6ea;
+  --color-dourado-100: #f4e7c8;
+  --color-dourado-300: #e6c784;
+  --color-dourado: #cfa24b; /* botões e destaques sobre fundo escuro */
+  --color-dourado-600: #b38630;
+  --color-dourado-700: #8a6420; /* texto e ícones dourados sobre fundo claro */
+  --color-whatsapp: #168049;
+  --color-whatsapp-700: #116a3c;
+  --color-nevoa: #f5f6f9;
+  --color-tinta: #142235;
+  --color-cinza: #5a6676;
+  --color-linha: #e1e5ec;
 
   --font-display: 'Bricolage Grotesque', system-ui, sans-serif;
   --font-sans: 'Atkinson Hyperlegible', system-ui, sans-serif;
 
-  --shadow-suave: 0 1px 2px rgb(15 61 76 / 0.04), 0 8px 24px -8px rgb(15 61 76 / 0.12);
-  --shadow-elevado: 0 2px 4px rgb(15 61 76 / 0.04), 0 24px 48px -16px rgb(15 61 76 / 0.28);
+  --shadow-suave: 0 1px 2px rgb(14 31 51 / 0.04), 0 8px 24px -8px rgb(14 31 51 / 0.12);
+  --shadow-elevado: 0 2px 4px rgb(14 31 51 / 0.04), 0 24px 48px -16px rgb(14 31 51 / 0.28);
 
   --animate-subir: subir 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
   @keyframes subir {
@@ -49,7 +52,7 @@
   h1,
   h2,
   h3 {
-    @apply font-display text-petroleo;
+    @apply font-display text-marinho;
     letter-spacing: -0.02em;
     line-height: 1.1;
     text-wrap: balance;
@@ -58,11 +61,11 @@
     text-wrap: pretty;
   }
   ::selection {
-    background: var(--color-ambar);
-    color: var(--color-petroleo-900);
+    background: var(--color-dourado);
+    color: var(--color-marinho-900);
   }
   :focus-visible {
-    outline: 3px solid var(--color-ambar);
+    outline: 3px solid var(--color-dourado);
     outline-offset: 2px;
     border-radius: 6px;
   }
@@ -86,22 +89,22 @@
   @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 text-center font-bold whitespace-nowrap transition-all duration-200 active:scale-[0.98];
 }
 @utility btn-acao {
-  @apply btn bg-ambar text-petroleo-900 shadow-[0_8px_20px_-8px_rgb(242_165_65/0.7)] hover:-translate-y-0.5 hover:bg-ambar-600;
+  @apply btn bg-dourado text-marinho-900 shadow-[0_8px_20px_-8px_rgb(207_162_75/0.75)] hover:-translate-y-0.5 hover:bg-dourado-600;
 }
 @utility btn-whats {
-  @apply btn bg-verde text-white hover:bg-verde-700;
+  @apply btn bg-whatsapp text-white hover:bg-whatsapp-700;
 }
 @utility btn-contorno {
-  @apply btn border-2 border-petroleo/20 text-petroleo hover:border-petroleo hover:bg-petroleo hover:text-white;
+  @apply btn border-2 border-marinho/20 text-marinho hover:border-marinho hover:bg-marinho hover:text-white;
 }
 @utility btn-fantasma {
-  @apply btn border-2 border-white/30 text-white hover:border-white hover:bg-white hover:text-petroleo;
+  @apply btn border-2 border-white/30 text-white hover:border-white hover:bg-white hover:text-marinho;
 }
 @utility campo {
-  @apply mt-1.5 block min-h-13 w-full rounded-xl border border-linha bg-nevoa/60 px-4 text-base font-normal text-tinta transition-colors placeholder:text-cinza/60 hover:border-cinza/40 focus:border-verde focus:bg-white focus:outline-none focus:ring-4 focus:ring-verde/15;
+  @apply mt-1.5 block min-h-13 w-full rounded-xl border border-linha bg-nevoa/60 px-4 text-base font-normal text-tinta transition-colors placeholder:text-cinza/60 hover:border-cinza/40 focus:border-dourado-600 focus:bg-white focus:outline-none focus:ring-4 focus:ring-dourado/25;
 }
 @utility eyebrow {
-  @apply inline-flex items-center gap-2 text-sm font-bold tracking-[0.12em] text-verde uppercase;
+  @apply inline-flex items-center gap-2 text-sm font-bold tracking-[0.12em] text-dourado-700 uppercase;
 }
 @utility titulo-secao {
   @apply text-3xl font-extrabold sm:text-4xl lg:text-[2.75rem];
@@ -147,9 +150,9 @@
     @apply mb-3 text-tinta;
   }
   .prose-legal ul {
-    @apply list-disc pl-6 marker:text-verde;
+    @apply list-disc pl-6 marker:text-dourado-700;
   }
   .prose-legal a {
-    @apply font-bold text-verde underline underline-offset-2;
+    @apply font-bold text-dourado-700 underline underline-offset-2;
   }
 }

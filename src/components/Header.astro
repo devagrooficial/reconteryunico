@@ -20,7 +20,7 @@ const simular = temForm ? '#simulacao' : '/#simulacao';
   <div class="container-site flex h-18 items-center justify-between gap-4">
     <a href="/" aria-label="Recontery, página inicial" class="shrink-0"><Logo /></a>
 
-    <nav class="hidden items-center gap-1 font-bold text-petroleo lg:flex" aria-label="Principal">
+    <nav class="hidden items-center gap-1 font-bold text-marinho lg:flex" aria-label="Principal">
       <details class="group relative">
         <summary class="flex cursor-pointer list-none items-center gap-1 rounded-full px-4 py-2 transition-colors hover:bg-nevoa [&::-webkit-details-marker]:hidden">
           Serviços
@@ -32,9 +32,9 @@ const simular = temForm ? '#simulacao' : '/#simulacao';
               <li>
                 <a
                   href={`/${s.slug}`}
-                  class:list={['flex items-start gap-4 rounded-2xl p-3 transition-colors hover:bg-nevoa', path === `/${s.slug}` && 'bg-verde-50']}
+                  class:list={['flex items-start gap-4 rounded-2xl p-3 transition-colors hover:bg-nevoa', path === `/${s.slug}` && 'bg-dourado-50']}
                 >
-                  <span class="flex size-11 shrink-0 items-center justify-center rounded-xl bg-verde-50 text-verde">
+                  <span class="flex size-11 shrink-0 items-center justify-center rounded-xl bg-dourado-50 text-dourado-700">
                     <Icon name={s.icon} class="size-5" />
                   </span>
                   <span>
@@ -57,7 +57,7 @@ const simular = temForm ? '#simulacao' : '/#simulacao';
       </a>
       <button
         id="menu-btn"
-        class="inline-flex size-12 items-center justify-center rounded-xl text-petroleo transition-colors hover:bg-nevoa lg:hidden"
+        class="inline-flex size-12 items-center justify-center rounded-xl text-marinho transition-colors hover:bg-nevoa lg:hidden"
         aria-expanded="false"
         aria-controls="menu-mobile"
         aria-label="Abrir menu"
@@ -74,15 +74,15 @@ const simular = temForm ? '#simulacao' : '/#simulacao';
       <ul class="grid gap-1">
         {services.map((s) => (
           <li>
-            <a href={`/${s.slug}`} class="flex items-center gap-3 rounded-2xl px-2 py-3 text-lg font-bold text-petroleo hover:bg-nevoa">
-              <span class="flex size-10 items-center justify-center rounded-xl bg-verde-50 text-verde"><Icon name={s.icon} class="size-5" /></span>
+            <a href={`/${s.slug}`} class="flex items-center gap-3 rounded-2xl px-2 py-3 text-lg font-bold text-marinho hover:bg-nevoa">
+              <span class="flex size-10 items-center justify-center rounded-xl bg-dourado-50 text-dourado-700"><Icon name={s.icon} class="size-5" /></span>
               {s.short}
             </a>
           </li>
         ))}
       </ul>
       <ul class="mt-3 grid gap-1 border-t border-linha pt-3">
-        {links.map((l) => <li><a href={l.href} class="block rounded-2xl px-2 py-3 text-lg font-bold text-petroleo hover:bg-nevoa">{l.label}</a></li>)}
+        {links.map((l) => <li><a href={l.href} class="block rounded-2xl px-2 py-3 text-lg font-bold text-marinho hover:bg-nevoa">{l.label}</a></li>)}
       </ul>
       <div class="mt-4 grid gap-3 pb-2">
         <a href={simular} class="btn-acao w-full text-lg">Simular grátis</a>

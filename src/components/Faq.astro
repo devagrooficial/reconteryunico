@@ -9,10 +9,10 @@ const { items } = Astro.props;
 
 <div class="grid gap-3">
   {items.map((f, i) => (
-    <details class="group rounded-2xl border border-linha bg-white transition-colors open:border-verde/40 open:shadow-suave hover:border-verde/40" open={i === 0}>
-      <summary class="flex cursor-pointer list-none items-center justify-between gap-6 px-5 py-4 text-lg font-bold text-petroleo sm:px-6 sm:py-5 [&::-webkit-details-marker]:hidden">
+    <details class="group rounded-2xl border border-linha bg-white transition-colors open:border-dourado/60 open:shadow-suave hover:border-dourado/60" open={i === 0}>
+      <summary class="flex cursor-pointer list-none items-center justify-between gap-6 px-5 py-4 text-lg font-bold text-marinho sm:px-6 sm:py-5 [&::-webkit-details-marker]:hidden">
         {f.q}
-        <span class="flex size-9 shrink-0 items-center justify-center rounded-full bg-nevoa text-petroleo transition-all group-open:rotate-45 group-open:bg-verde group-open:text-white" aria-hidden="true">
+        <span class="flex size-9 shrink-0 items-center justify-center rounded-full bg-nevoa text-marinho transition-all group-open:rotate-45 group-open:bg-marinho group-open:text-dourado" aria-hidden="true">
           <Icon name="mais" class="size-5" stroke={2.4} />
         </span>
       </summary>
